@@ -63,20 +63,35 @@ facts in front of you, or a documented exemption.
 ## Using it with an agent
 
 Give your agent a pinned local copy of the canon rather than pasting rules into
-a prompt.
+a prompt, and tell it which surfaces should trigger a lookup so it skips the
+canon on routine edits.
 
 1. Pick a release tag from the [releases page](https://github.com/darce/heuristics-canon/releases).
 2. Download or clone that tag into a visible folder named `heuristics-canon-<tag>`
    beside your project (never inside the project tree or a hidden cache), and
-   verify its digests. Exact commands and the verification script are in
-   [AGENTS.md: Pin and verify](AGENTS.md#pin-and-verify).
-3. Tell your agent once, using the folder's full path as `<canon-path>`:
+   verify its digests once when installing or updating. Exact commands and the
+   verification script are in [AGENTS.md: Pin and verify](AGENTS.md#pin-and-verify).
+3. Embed [GATE.md](GATE.md) in your project's agent instructions, or tell your
+   agent once using the folder's full path as `<canon-path>`:
 
 ```text
-Use the heuristics canon at <canon-path>, pinned to release <tag>, starting
-with AGENTS.md. Read rule rows from the local files, not from a web page
-summary. Apply the canon to this work and cite the rule IDs you use. Name
-release <tag> once in each report.
+A read-only copy of the heuristics canon, release <tag>, is at <canon-path>.
+Before you decide or approve anything that touches access control, secrets, or
+untrusted input reaching SQL, a shell, a path, a template, or a prompt; locks,
+shared state, retries, timeouts, or ordering; a database schema, migration, or
+data deletion; prompts, tool definitions, skills, or agent instructions;
+evaluation data, metrics, splits, or thresholds; exported names, routes, flags,
+or wire formats; an architecture proposal or ADR; or a claim about results,
+safety, security, or performance, consult it. Also consult it whenever I ask
+for a canon check. Judge by what the change touches, never by size, file count,
+or what I called it. "Review" alone is not a trigger; apply the same surface
+test to the change under review. For anything else, skip it and do not mention
+it.
+When consulted, start at AGENTS.md, read rows from the local files (never web
+summaries or memory), and cite only rules that changed, blocked, exempted, or
+escalated a decision in this turn. Zero firing rules is a valid result. If a
+listed surface is touched and the copy is missing or unreadable, keep working
+and write "Canon: not run (unavailable at <canon-path>)" once.
 ```
 
 Projects in the same parent directory can share one copy of a tag. If your
@@ -84,16 +99,17 @@ assistant cannot read local files (for example, in a web chat), it can fetch raw
 files at the pinned tag instead; see
 [AGENTS.md: Read without a local copy](AGENTS.md#read-without-a-local-copy).
 
-A review then goes like this:
+A review on a gated surface then goes like this:
 
 ```text
-  you                        the agent
-  ---                        ---------
-  "Review this brief."  -->  reads it
-                             finds the rules whose trigger appears in the text
-                             edits the brief where a rule applies
-                        <--  the edited brief and a short list:
-                             each change, and the rule ID behind it
+  you                                    the agent
+  ---                                    ---------
+  "Check this campaign brief             checks GATE.md (claims surface matches)
+   against the canon."              -->  opens AGENTS.md -> routes to claims
+                                         scans Trigger cells, opens fired rows
+                                         edits the brief where a rule applies
+                                    <--  the edited brief and a short list:
+                                         each change, and the rule ID behind it
   you read the list and
   keep or undo each change
 ```
@@ -147,8 +163,10 @@ CLM-04   B  "secure" as a bare adjective          mechanism, location, failure
 ```
 
 A good answer cites a handful of IDs, each beside a concrete line, and says
-what changed and why. Twenty rules for a one-page brief means the agent read
-too much. Ask it to keep only the rules whose trigger it can point to.
+what changed and why. Zero rules is a normal result when no trigger fires; do
+not ask the agent to cite rules just to prove it read the canon. Twenty rules
+for a one-page brief means the agent read too much. Ask it to keep only the
+rules whose trigger it can point to.
 
 ## What is inside
 
@@ -159,7 +177,9 @@ too much. Ask it to keep only the rules whose trigger it can point to.
 | [reasoning/](reasoning/) | Reasoning cards: optional depth for one shared decision |
 | [SOURCES.md](SOURCES.md) | The bibliography: every work a rule cites |
 | [GRAPH.md](GRAPH.md) | A picture of how the lexicons refer to each other |
-| [AGENTS.md](AGENTS.md) | The guide for tools: routing, phases, and retrieval |
+| [GATE.md](GATE.md) | The compact trigger gate: which surfaces consult the canon and which skip it |
+| [AGENTS.md](AGENTS.md) | The guide for tools: how to apply, route, scan triggers, and verify digests |
+| `meta/trigger-index.jsonl` | Compact data-only index of IDs, routes, cards, triggers, and review questions |
 | [NOTICE.md](NOTICE.md) | What is licensed, and on what terms |
 
 The twelve lexicons cover accessibility; business and marketing; depiction

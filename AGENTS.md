@@ -1,21 +1,40 @@
 # Agent guide
 
-This repository is a citation target. Retrieve only the rules whose triggers
-appear in the artifact you are changing; never load every rule into a task.
+This repository is a citation target. The project that sent you here decides
+when to consult the canon and whether a missing copy blocks work. If it gave no
+trigger list, read [GATE.md](GATE.md). This file says how to apply the canon,
+not when.
 
-For people: [README.md](README.md). Card format:
-[reasoning/CONTRACT.md](reasoning/CONTRACT.md). Card inventory:
+For people: [README.md](README.md). Standalone gate: [GATE.md](GATE.md).
+Card format: [reasoning/CONTRACT.md](reasoning/CONTRACT.md). Card inventory:
 [reasoning/README.md](reasoning/README.md).
+
+## Before you read further
+
+Use one of two depths:
+
+- Quick check (default for targeted code changes touching a listed surface):
+  match one route, scan only the ID and Trigger cells of its families (via
+  `meta/trigger-index.jsonl` or the `awk` command below), read full rows only
+  for fired triggers, and stop if nothing fires. Skip cross-domain
+  `PRINCIPLES.md` sibling walks unless a tier-B trigger fires.
+- Full protocol (for design proposals, ADRs, evaluation or experiment plans,
+  multi-surface changes, or an explicit full-review request): run Steps 1 to 8
+  below, including [PRINCIPLES.md](PRINCIPLES.md) cross-domain siblings and
+  every matching reasoning card.
 
 ## Consumer contract
 
 - IDs are the API. A published `[FAM-NN]` never changes meaning, and it is
   removed only in a breaking release.
-- Pin a release tag, not `main`, and verify its digests against
-  [`meta/release-manifest.json`](meta/release-manifest.json) (see
+- Pin a release tag, not `main`. Verify digests against
+  [`meta/release-manifest.json`](meta/release-manifest.json) once when
+  installing or updating a local copy (and whenever integrity is in doubt), not
+  by re-hashing every file on every review turn (see
   [Pin and verify](#pin-and-verify)).
 - Semver: removing a published rule ID or reasoning card is a major change;
-  adding one is minor; changing content at the same path is a patch.
+  adding one (or relocating rules between lexicons, or extending the public
+  entrypoint contract) is minor; changing content at the same path is a patch.
 - The tier sets a rule's force. `B` blocks; `S` is a strong default with
   named exemptions; `J` needs context. A context-poor agent escalates a `J`
   rule; it does not skip it.
@@ -27,24 +46,30 @@ For people: [README.md](README.md). Card format:
 Go deeper only when the decision needs it:
 
 ```text
-rule row  ->  reasoning card  ->  original source
-(lexicons/)   (reasoning/)        (publisher's copy)
+trigger scan  ->  rule row  ->  reasoning card  ->  original source
+(trigger-index)   (lexicons/)   (reasoning/)        (publisher's copy)
 ```
 
-1. **Route.** Match the changed artifact to the [routing table](#routing-by-artifact).
-   A rule fires on what changed, not on its file type.
-2. **Open only the listed families.** Follow the family anchors from the
-   route, and filter by phase bucket when that helps. Do not open every
-   lexicon for one change.
-3. **Keep the rows that fire.** Keep a rule only when its trigger is
-   observable in the artifact. Read the whole row, especially the exemptions
-   and tier. If the source cannot be traced or does not support the
-   mechanism, report a corpus defect instead of citing the rule as authority.
-4. **Check principles.** If [PRINCIPLES.md](PRINCIPLES.md) lists a kept rule,
-   retrieve its siblings from unrelated domains and look for the same
-   mechanism in the new material. Siblings are mechanism checks, not votes and
-   not a checklist. The [Agent application](PRINCIPLES.md#agent-application)
-   section gives the compact protocol.
+1. **Route.** Match what the change touches to the
+   [routing table](#routing-by-artifact); a rule fires on what changed, not on
+   its file type. If the first route does not fit, try one other route, then
+   stop. When no route matches, write `Canon <release>: no route matched` if a
+   check was requested, and nothing otherwise. Write `0 fired` only after
+   reading the Trigger cells of that route's families.
+2. **Scan only the listed families.** Pull only the `ID` and `Trigger` cells
+   for the route's families (from `meta/trigger-index.jsonl` or the `awk`
+   command under [Read and cite a row](#read-and-cite-a-row)), filtered by
+   phase bucket when helpful. Never load a whole lexicon file (~25 KB to
+   340 KB) on a targeted edit.
+3. **Keep the rows that fire.** Open full rows only for observable triggers in
+   the artifact. Read the whole row, especially exemptions and tier. If the
+   source cannot be traced or does not support the mechanism, report a corpus
+   defect instead of citing the rule as authority.
+4. **Check principles (Full protocol, or Quick check on a tier-B hit).** If
+   [PRINCIPLES.md](PRINCIPLES.md) lists a kept rule, retrieve its siblings from
+   unrelated domains and look for the same mechanism in the new material.
+   Siblings are mechanism checks, not votes and not a checklist. See
+   [Agent application](PRINCIPLES.md#agent-application).
 5. **Open cards.** For each kept rule ID, open every reasoning card whose
    `## Rule IDs` section lists it, once each, in ascending slug order. Do not
    stop at the first match. Apply each card's verification section. A card
@@ -54,22 +79,22 @@ rule row  ->  reasoning card  ->  original source
    partition them by surface, object, or sequence. If no partition works,
    record a contextual judgment; do not average the rules. When two rules
    watch the same failure at different stages, apply both.
-7. **Cite.** Put `[FAM-NN]` beside each decision it supports and name the
-   evidence. Cite rule IDs, not card slugs alone. Do not cite rules whose
-   triggers did not fire; the number of citations is not a measure of review
-   quality. Beside each rule ID, name the rule (the bold name at the start of
-   its Rule cell) and the source as the Source cell prints it: title plus
-   locator (chapter, section, or success criterion) when the cell has one.
-   Quote the locator only as the cell gives it. Do not add a chapter or
-   section the cell does not carry, and do not attribute the rule to a
-   book other than its own Source cell. For the full reference, follow
-   the [SOURCES.md](SOURCES.md) link. For an unsourced practice label
-   (`bootstrap`, `agent-operations`, or `video-pipeline-practice`), say
-   "practice label" instead of naming the key as a book. Name the canon
-   release once in each report (for example, `Canon v0.25.0`) so readers
-   know which row text you applied.
+7. **Cite.** Cite a rule only when its observable trigger changed, blocked,
+   exempted, or escalated a decision in this turn. Re-read the local row in
+   this turn before citing it; never cite from memory, from an earlier turn
+   after compaction, or from this file. Do not cite unfired rules or card slugs
+   alone; citation count is not review quality. Beside each `[FAM-NN]`, give
+   the bold rule name, the `Source` cell verbatim (saying "practice label" for
+   `bootstrap`, `agent-operations`, or `video-pipeline-practice`, and never
+   adding a chapter or book the cell does not carry), a short verbatim quote
+   from the `Trigger` cell, and the concrete file/line where it shows. Keep
+   each citation under 60 words. Read the release version from
+   `meta/release-manifest.json` and name `Canon <release>` once per report.
+   When families were scanned and nothing fired, write one line:
+   `Canon <release>: route <route>, families <list>, 0 fired`.
 8. **Stop** when every applicable `B` and `S` rule is satisfied, exempted with
-   evidence, or explicitly escalated.
+   evidence, or explicitly escalated. Do not expand scope or force unrequested
+   changes.
 
 Original sources are the last resort. [SOURCES.md](SOURCES.md) identifies each
 work and what it feeds; it does not replace the work. Obtain originals through
@@ -94,11 +119,12 @@ Its Source cell prints `Release It!, ch. 5`. The
 [SOURCES.md](SOURCES.md#src-release-it) key resolves to the full
 bibliographic entry.
 
-To pull rows from the command line:
+To scan Trigger cells first, then pull only fired rows from the command line:
 
 ```sh
-grep '^| RES-' lexicons/engineering.md
-grep -h '^| [A-Z][A-Z0-9]*-' lexicons/*.md | wc -l
+grep '"database_schema_or_migration"' meta/trigger-index.jsonl
+awk -F'|' '/^\| (MODEL|DATA|STOR)-/ {print $2 "|" $3}' lexicons/engineering.md
+grep -E '^\| (RES-02|DATA-14) ' lexicons/engineering.md
 ```
 
 ## Lexicons
@@ -195,6 +221,8 @@ lexicon's code.
 
 ## Pin and verify
 
+Install or update only; skip this section during routine reviews.
+
 For a local copy, download the tag archive (about 630 KB) and unpack it once
 into the visible folder `heuristics-canon-<tag>` in the directory that holds
 your project. Keep it beside the project, never inside the project tree or in
@@ -202,7 +230,7 @@ a hidden directory such as `~/.cache`. Read rows from those files with `grep`
 or a file reader. Do not use a web page summary for row text:
 
 ```sh
-tag=v0.27.1
+tag=v0.28.0
 dir="../heuristics-canon-$tag"
 mkdir -p "$dir"
 curl -L "https://github.com/darce/heuristics-canon/archive/refs/tags/$tag.tar.gz" |

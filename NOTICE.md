@@ -14,7 +14,8 @@ under **CC BY 4.0**:
 | Rule rows | `lexicons/*.md` |
 | Convergence principles | `PRINCIPLES.md` |
 | Reasoning-card prose | `reasoning/**` |
-| Entrypoint prose | `README.md`, `AGENTS.md`, this notice |
+| Entrypoint prose | `README.md`, `AGENTS.md`, `GATE.md`, this notice |
+| Trigger index | `meta/trigger-index.jsonl` |
 | Bibliography registry | `SOURCES.md` |
 
 A rule states a condition and the action it calls for. What it takes from a
@@ -49,8 +50,11 @@ publishes the rule corpus only and ships none.
 
 ## Integrity
 
-Published releases may include `meta/release-manifest.json` with SHA-256 digests
-for lexicons and reasoning files and the published rule-ID set. Pin a release
-tag and verify digests when integrity matters. See [AGENTS.md](AGENTS.md).
+Published releases include `meta/release-manifest.json` with SHA-256 digests
+for lexicons, reasoning files, entrypoint and index docs (`AGENTS.md`,
+`CLAUDE.md`, `GATE.md`, `NOTICE.md`, `PRINCIPLES.md`, `README.md`,
+`SOURCES.md`, and `meta/trigger-index.jsonl`), and the published rule-ID set.
+Pin a release tag and verify digests when integrity matters. See
+[AGENTS.md](AGENTS.md).
 
-_Last reviewed: 2026-07-27._
+_Last reviewed: 2026-12-04._

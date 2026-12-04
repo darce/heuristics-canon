@@ -1,7 +1,7 @@
 {
   "schema": "heuristics-canon/release@5",
-  "version": "0.27.1",
-  "date": "2026-11-27",
+  "version": "0.28.0",
+  "date": "2026-12-04",
   "rules": 1969,
   "principles": 20,
   "lexicons": {
@@ -4023,19 +4023,25 @@
       "sha256": "0bd3555fa6b97cadd02563f87ac292cb97ce34df960e6361fa82beaf9a07f205"
     },
     "NOTICE.md": {
-      "sha256": "104fde3eea6b5da7127dd86a481c62c2a548a4b2e3de21cc114ea65c81eb966c"
+      "sha256": "ab9f10e96dbe4f5440061e819ee4625fa77ba7ca6cc9426e2f95b7add281529e"
     },
     "README.md": {
-      "sha256": "f5393bd26467e4f959251f6bf5823fdf49b7e612cff4a024fea1b1a35dfe574d"
+      "sha256": "9ec6e15519e4bed81f5a67009422e76b1ff534583797293b9b5234a9380be4d1"
     },
     "AGENTS.md": {
-      "sha256": "64c8e56b51898804dbccb3d1b5db682a5e2598bae9aafd66d1acfc23cc944f10"
+      "sha256": "068b118b70f3bc5b0f31d55213089238434eb72e28d99b4703a5a08b685008e9"
+    },
+    "GATE.md": {
+      "sha256": "2f125907d1bd6e7e914d700377682443a6a6941e4c1cf2219b48f867504a398c"
     },
     "CLAUDE.md": {
       "sha256": "509452c6f05abefe86ba88d4d1d07c1c978bfc6eb1c1c4e5ae8d66ecd68a3361"
     },
     "SOURCES.md": {
       "sha256": "150bfbe642406e738160ee403a88e439f025e548945acaea2e13017a01908102"
+    },
+    "meta/trigger-index.jsonl": {
+      "sha256": "94043d73fc02141519509a3d62b2261105c3eceac33e0257fac69abca5b63999"
     }
   },
   "reasoning": {
