@@ -1,6 +1,6 @@
 {
   "schema": "heuristics-canon/release@5",
-  "version": "0.31.0",
+  "version": "0.31.1",
   "date": "2026-12-05",
   "rules": 1969,
   "principles": 20,
@@ -4020,22 +4020,22 @@
   ],
   "docs": {
     "PRINCIPLES.md": {
-      "sha256": "a35011adc7f97dd970581072f0d051710178d4f00b9df50c6b5e1a51545aa7cf"
+      "sha256": "229c34bb8a523b77b3f900589049fc7c4f0e91c3e40fb2fe59fa1606851e54a1"
     },
     "NOTICE.md": {
       "sha256": "9fde6847843a04ad7aa677a1b046466e44c3e5fa70caceb1a97e208eda827125"
     },
     "README.md": {
-      "sha256": "5741f5a01763203b6002e6f1b466c27d0b9450882dccf908e4081f8a366777f5"
+      "sha256": "47251e5e8f7f73824ddf81a83dec6ee868702a89700c8df3a6974ac5f611f623"
     },
     "AGENTS.md": {
-      "sha256": "8a7ddba992ce101480917807dd838d755c4ab724d22ef7c4a76c09246c27ba0b"
+      "sha256": "1130d4ea412b3dbab4069841ac8a469419d390d930621734dda1fd1fb4caf3d8"
     },
     "GATE.md": {
-      "sha256": "2facd1835aaa7bccc92411235bf2a9432c83d6234f2b70316bd7eb66273b72fc"
+      "sha256": "48769fd9373d21a1a0dee6c1ce821c91d4a387b0499052c38413409645920f13"
     },
     "INSTALL.md": {
-      "sha256": "d930186ec85b75a30f625bbbb7ae6c01a96b2d3949b38a500048a09ca9edd94f"
+      "sha256": "4dd5050e1580c02d277241cf2415e288a2672b92c98a3880f74f012e7404557e"
     },
     "CLAUDE.md": {
       "sha256": "bcc8fafc2c0ec63f58b92e045d846592c94dfa727ddb8b6b87bf304e72c494e8"
@@ -4169,7 +4169,7 @@
       "sha256": "a0f17bd3aa5d93be17aca5f61fd6e9a9ec0d1a591caf6980fb26be3c66c93f98"
     },
     "reasoning/MAP.md": {
-      "sha256": "7725138898b9f7e0687bcc4d5c822b32d78da1dcd570c61d922025ba5e8ac2c1"
+      "sha256": "c169af8b4e433f9e12b593ff418a9fd38bdeb3717a5a622f61b837ee2697fa90"
     },
     "reasoning/README.md": {
       "sha256": "a79b534acc89436e66f6a6cf7eb4e6d38badd034579a83459e4c00695bf84bed"

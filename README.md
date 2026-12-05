@@ -65,14 +65,24 @@ facts in front of you, or a documented exemption.
 
 ## Using it with an agent
 
-Give your agent a pinned local copy of the canon rather than pasting rules into
+Give your agent a verified local copy of the canon rather than pasting rules into
 a prompt, and tell it which surfaces should trigger a lookup so it skips the
 canon on routine edits.
 
 1. Pick a release tag from the [releases page](https://github.com/darce/heuristics-canon/releases).
 2. Download or clone that tag into a visible folder named `heuristics-canon-<tag>`
-   beside your project. Verify its file checksums once when installing or
-   updating with the commands in [INSTALL.md].
+   beside your projects. Verify its SHA-256 checksums once when installing with
+   the commands in [INSTALL.md], then keep the folder read-only.
+   For day-to-day agent work across projects, point `heuristics-canon-current`
+   at the latest verified folder with `ln -sfn heuristics-canon-<tag>
+   heuristics-canon-current` from their parent directory, and pass
+   `<parent>/heuristics-canon-current` as `<canon-path>`. One verified symlink
+   swap upgrades all local repos. For CI, benchmarks, or locked audits, pass
+   the exact `heuristics-canon-<tag>` folder instead so updates cannot shift
+   results mid-run. Agents must read and cite the concrete `version` in
+   `meta/release-manifest.json`, never `"current"`. Updating the symlink is an
+   explicit operator step; agents must never auto-fetch or auto-upgrade the
+   local copy during a routine review.
 3. Embed [GATE.md](GATE.md) in your project's agent instructions, or paste the
    prompt below once with the folder's full path as `<canon-path>`. If your
    harness auto-loads a harness-specific file instead of `AGENTS.md`, such as
@@ -80,7 +90,7 @@ canon on routine edits.
    file that holds it so the gate is not silently skipped.
 
 ```text
-A read-only copy of the heuristics canon, release <tag>, is at <canon-path>.
+A read-only copy of the heuristics canon is at <canon-path> (release version is in meta/release-manifest.json).
 Consult it before you decide or approve anything that touches access control, secrets, or untrusted input reaching SQL, a shell, a path, a template, or a prompt; locks, shared state, retries, timeouts, or ordering; a database schema, migration, query, index, or data deletion; prompts, tool definitions, skills, RAG/retrieval, or agent instructions; evaluation data, metrics, splits, or thresholds; exported names, routes, flags, or wire formats; an architecture proposal, ADR, or delivery plan; or a claim about results, safety, security, or performance.
 Also consult it whenever I ask for a canon check. Judge by what the change
 touches, never by size, file count, or what I called it. A one-line change to

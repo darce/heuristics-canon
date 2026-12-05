@@ -6,7 +6,7 @@ A claim earns a place in a lexicon when it is useful in its own domain. It earns
 
 Read this file to understand how the corpus thinks. Cite a principle when a single-domain rule fires and you want its cross-domain corroboration: a session that reaches for [[PROD-09]](lexicons/business-marketing.md#prod-09) should also get [[A11Y-22]](lexicons/accessibility.md#a11y-22), because both require the artifact to satisfy a written contract.
 
-Principles explain and navigate. Operational triggers, actions, tensions, and checks live on mechanism cards in the reasoning tree when a multi-rule decision needs more depth. Agents: read `meta/principles.json` (~3 KB) for compact principle-to-rule-ID lookups without loading this 36 KB essay, or follow the compact [Agent application](#agent-application) protocol below when deeper explanation is needed.
+Principles explain and navigate. Operational triggers, actions, tensions, and checks live on mechanism cards in the reasoning tree when a multi-rule decision needs more depth. Agents: read `meta/principles.json` (~4 KB) for compact principle-to-rule-ID lookups without loading this 36 KB essay, or follow the compact [Agent application](#agent-application) protocol below when deeper explanation is needed.
 
 ## Forces at a glance
 

@@ -225,7 +225,7 @@ lexicon's code.
 Use this tag with [Pin and verify][install-pin] in `INSTALL.md`.
 
 ```sh
-tag=v0.31.0
+tag=v0.31.1
 ```
 
 ## Read without a local copy

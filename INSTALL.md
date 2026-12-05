@@ -101,6 +101,24 @@ The script checks that each file listed in the manifest exists and matches
 its digest. It names any maps the manifest omits. Publisher identity
 requires separate evidence.
 
+After verifying the digests, return to the project root. Make the tag folder
+read-only and point the shared symlink at it for day-to-day work across projects:
+
+```sh
+chmod -R a-w "$dir"
+ln -sfn "heuristics-canon-$tag" "../heuristics-canon-current"
+```
+
+Pass the full path to `heuristics-canon-current` to agents. Verify each new
+tag before flipping the symlink, and keep previous `heuristics-canon-<old-tag>`
+folders intact for rollback. Agents must read and cite the concrete `version`
+in `meta/release-manifest.json`, never `"current"`. For CI, evaluations, and
+locked audits, pass the explicit `heuristics-canon-<tag>` folder so updates
+cannot shift results mid-run. Updating the symlink is an explicit operator
+step; agents must never auto-fetch or auto-upgrade during a routine review.
+On Windows without symlink permissions, use a directory junction or the
+explicit `heuristics-canon-<tag>` folder.
+
 ## Read without a local copy
 
 Use the local copy whenever it exists. If neither you nor the user can
@@ -113,7 +131,8 @@ Follow [Apply the canon](AGENTS.md#apply-the-canon), fetching each file only
 as the previous step calls for it.
 
 1. Read the routing table in `AGENTS.md` or the route index in
-   `meta/routes.json`. Replace spaces in the selected route label with
+   `meta/routes.json`. Since v0.31.0, route labels and index keys are already
+   snake_case. On older tags, replace spaces in the selected route label with
    underscores to get its key.
 2. Open the raw file `meta/routes/<route>.jsonl` at your pinned tag. The 37
    data-only shards range from about 20 to 145 KB. The
@@ -122,9 +141,9 @@ as the previous step calls for it.
    only for candidates that fire. On older tags with only
    `meta/trigger-index.jsonl`, filter it by route. If the tag predates the
    trigger index, scan Trigger cells in the routed families.
-3. Use `meta/principles.json` for compact principle lookup when available,
-   then fetch `PRINCIPLES.md` entries for kept rules when the protocol calls
-   for them.
+3. Use `meta/principles.json` (~4 KB) for sibling rule IDs when the protocol
+   calls for them; fetch `PRINCIPLES.md` only for deeper explanation or on
+   older tags without the index.
 4. Fetch a `reasoning/` card when the trigger data shows that at least two
    kept rules share it and the protocol calls for cards.
 5. Fetch `SOURCES.md` rows for cited sources.
