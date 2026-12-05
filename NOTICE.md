@@ -6,16 +6,15 @@ downstream redistribution rights.
 
 ## Own expression (CC BY 4.0)
 
-Original rule, principle, and reasoning-card prose in this repository is offered
-under **CC BY 4.0**:
+The original material listed below is offered under **CC BY 4.0**.
 
 | Material | Location |
 |---|---|
 | Rule rows | `lexicons/*.md` |
 | Convergence principles | `PRINCIPLES.md` |
 | Reasoning-card prose | `reasoning/**` |
-| Entrypoint prose | `README.md`, `AGENTS.md`, `GATE.md`, this notice |
-| Trigger index | `meta/trigger-index.jsonl` |
+| Entrypoint prose | `README.md`, `AGENTS.md`, `GATE.md`, `INSTALL.md`, `CLAUDE.md`, this notice |
+| Trigger index | `meta/trigger-index.jsonl`, `meta/routes/*.jsonl` |
 | Bibliography registry | `SOURCES.md` |
 
 A rule states a condition and the action it calls for. What it takes from a
@@ -31,8 +30,8 @@ Attribution string:
 
 ## Outside the CC BY grant
 
-The CC BY 4.0 grant covers **only** the original rule, principle, and card prose
-(and the entrypoint templates). It does **not** cover:
+The CC BY 4.0 grant covers the original material listed above. The following
+material remains outside the grant.
 
 - third-party books, papers, standards, or other works identified in
   `SOURCES.md` or rule `Src` cells;
@@ -51,10 +50,10 @@ publishes the rule corpus only and ships none.
 ## Integrity
 
 Published releases include `meta/release-manifest.json` with SHA-256 digests
-for lexicons, reasoning files, entrypoint and index docs (`AGENTS.md`,
-`CLAUDE.md`, `GATE.md`, `NOTICE.md`, `PRINCIPLES.md`, `README.md`,
-`SOURCES.md`, and `meta/trigger-index.jsonl`), and the published rule-ID set.
+for lexicons, reasoning files, `AGENTS.md`, `CLAUDE.md`, `GATE.md`, `INSTALL.md`,
+`NOTICE.md`, `PRINCIPLES.md`, `README.md`, `SOURCES.md`, `meta/trigger-index.jsonl`,
+and `meta/routes/*.jsonl`. The manifest also lists the published rule IDs.
 Pin a release tag and verify digests when integrity matters. See
-[AGENTS.md](AGENTS.md).
+[INSTALL.md](INSTALL.md#pin-and-verify).
 
 _Last reviewed: 2026-12-04._

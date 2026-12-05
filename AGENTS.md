@@ -13,17 +13,12 @@ Card format: [reasoning/CONTRACT.md](reasoning/CONTRACT.md). Card inventory:
 
 Use one of two depths:
 
-- Quick check (default for targeted changes not listed under Full protocol):
-  match one route, filter `meta/trigger-index.jsonl` by that route via a local
-  retrieval CLI (if your project provides one) or the bounded command below
-  (never load the ~851 KB index or any lexicon file whole), open full rows only
-  for fired triggers, and stop if nothing fires. Skip cross-domain
-  `PRINCIPLES.md` sibling walks unless a tier-B trigger fires.
-- Full protocol (for design proposals, ADRs, evaluation or experiment plans,
-  multi-surface changes, or an explicit full-review request): run Steps 1 to 8
-  below, including [PRINCIPLES.md](PRINCIPLES.md) cross-domain siblings and
-  matching reasoning cards, while still filtering the index and opening only
-  fired rows.
+- Use Quick check for targeted changes. Match one route, read its shard,
+  and open full rows only for fired triggers. Stop if nothing fires.
+  Check cross-domain siblings when a tier-B trigger fires.
+- Use Full protocol for design proposals, ADRs, evaluation or experiment
+  plans, multi-surface changes, or explicit full reviews. Run Steps 1 to 8
+  for the touched routes, including cross-domain siblings and matching cards.
 
 ## Consumer contract
 
@@ -34,9 +29,9 @@ Use one of two depths:
   installing or updating a local copy (and whenever integrity is in doubt), not
   by re-hashing every file on every review turn (see
   [Pin and verify](#pin-and-verify)).
-- Semver: removing a published rule ID or reasoning card is a major change;
-  adding one (or relocating rules between lexicons, or extending the public
-  entrypoint contract) is minor; changing content at the same path is a patch.
+- Semver treats removal of a published rule ID, lexicon, reasoning card, or
+  pinned docs path (including a route shard) as major. Additions and rule
+  relocations between lexicons are minor. Same-path content edits are patch.
 - The tier sets a rule's force. `B` blocks; `S` is a strong default with
   named exemptions; `J` needs context. A context-poor agent escalates a `J`
   rule; it does not skip it.
@@ -55,10 +50,10 @@ Go deeper only when the decision needs it:
 
 ```text
 trigger scan  ->  rule row  ->  reasoning card  ->  original source
-(trigger-index)   (lexicons/)   (reasoning/)        (publisher's copy)
+(meta/routes/)    (lexicons/)   (reasoning/)        (publisher's copy)
 ```
 
-1. **Route.** Match what the change touches to the
+1. Route. Match what the change touches to the
    [routing table](#routing-by-artifact); a rule fires on what changed, not on
    its file type. Under Quick check, if the first route does not fit, try one
    other route, then stop; under Full protocol for multi-surface changes, scan
@@ -66,47 +61,50 @@ trigger scan  ->  rule row  ->  reasoning card  ->  original source
    `Canon <release>: no route matched` if a check was requested, and nothing
    otherwise. Write `0 fired` only after reading the Trigger cells of that
    route's families.
-2. **Filter the trigger index by route.** Route keys in
-   `meta/trigger-index.jsonl` are the routing-table labels with spaces replaced
-   by underscores (for example, `database_schema_or_migration`). Use a local
-   retrieval CLI over `meta/trigger-index.jsonl` when your project provides
-   one, or run the bounded filter under
-   [Read and cite a row](#read-and-cite-a-row) (output is about 6 to 53 KB
-   depending on route), narrowed by phase bucket when helpful. Never load the
-   whole index (~851 KB) or a whole lexicon file (~25 KB to 340 KB) in either
-   Quick check or Full protocol.
-3. **Keep only rows that fire on the artifact.** Keep a row when you can quote
+2. Read `meta/routes/<route>.jsonl` for the selected route. Form the route key
+   by replacing spaces in its routing-table label with underscores, for
+   example `database_schema_or_migration`. The 37 data-only shards range from
+   20.111 to 143.362 KB. Open a shard directly in web chat or use a local
+   retrieval CLI. The [Python filter](#read-and-cite-a-row) prints 6.603 to
+   57.423 KB of key fields. On older tags with only `meta/trigger-index.jsonl`,
+   filter it by route. Keep full indexes and lexicon files out of context.
+3. Keep only rows that fire on the artifact. Keep a row when you can quote
    the line in the target artifact that satisfies its `Trigger` cell and the
    row's `Answers` question has a failing or unknown answer there; otherwise
    drop it silently and never stretch a trigger to fit compliant work. A kept
    `B` row leaves only by fix, documented exemption, or escalation. Read the
-   whole row, especially exemptions and tier. Distinguish source states cleanly:
-   - A broken anchor or a `Source` slug that does not resolve in `SOURCES.md`
-     is a corpus defect: report it instead of citing the rule as authority.
-   - Rows explicitly marked as unsourced practice (`bootstrap`,
-     `agent-operations`, `video-pipeline-practice`) still apply at their stated
-     tier; cite their source as `practice label` per Step 7.
-   - Rows whose `Rule` cell contains `*Hypothesis — primary passage unverified;
-     proposed control.*` apply at tier `J`: evaluate the risk in context (a
-     context-poor agent still escalates a `J` rule) and cite with
-     `hypothesis; primary passage unverified`.
-4. **Check principles (Full protocol, or Quick check on a tier-B hit).** If
+   whole row, especially exemptions and tier. Check its `Source` against
+   [SOURCES.md](SOURCES.md). Report a broken anchor or unresolved source as
+   a corpus defect. Use `source_state` in the shard to assess source authority.
+   - `published` includes published works cited alongside a practice label.
+   - `practice_label` marks unsourced practice (`bootstrap`,
+     `agent-operations`, `video-pipeline-practice`). Apply the stated tier
+     and cite the source as `practice label`.
+   - `discovery_only` marks rows sourced only to discovery notes. Evaluate
+     the observable defect on its own merits and cite `ai-writing-tropes`
+     solely as discovery provenance.
+   - `hypothesis_unverified` marks rows whose Rule cell flags the primary
+     passage as unverified. Evaluate the proposed control in context at tier
+     `J` and cite with `hypothesis; primary passage unverified`.
+
+   For older indexes without `source_state`, read the markers in the full row.
+4. Check principles (Full protocol, or Quick check on a tier-B hit). If
    [PRINCIPLES.md](PRINCIPLES.md) lists a kept rule, retrieve its siblings from
    unrelated domains and look for the same mechanism in the new material.
    Siblings are mechanism checks, not votes and not a checklist. See
    [Agent application](PRINCIPLES.md#agent-application).
-5. **Open cards (Full protocol).** Open a reasoning card only when two or more
-   kept rules list it (check the `cards` field in `meta/trigger-index.jsonl`),
+5. Open cards (Full protocol). Open a reasoning card only when two or more
+   kept rules list it (check the `cards` field in the trigger data),
    once each in ascending slug order. Read `Observable triggers` and
    `Exemptions and boundaries` first; close the card if no Observable trigger
    holds or an exemption or boundary applies. Otherwise apply `Required action`
    and `Verification` (and resolve any listed `Tensions`). Cards do not cover
    every principle.
-6. **Resolve conflicts.** When two rules pull in opposite directions,
+6. Resolve conflicts. When two rules pull in opposite directions,
    partition them by surface, object, or sequence. If no partition works,
    record a contextual judgment; do not average the rules. When two rules
    watch the same failure at different stages, apply both.
-7. **Cite.** Cite a rule only when it was kept under Step 3 and changed,
+7. Cite. Cite a rule only when it was kept under Step 3 and changed,
    blocked, exempted, or escalated a decision in this turn. Re-read
    the local row in this turn before citing it; never cite from memory, from an
    earlier turn after compaction, or from this file. Do not cite unfired rules
@@ -121,7 +119,7 @@ trigger scan  ->  rule row  ->  reasoning card  ->  original source
    `Canon <release>` once per report. When a route was scanned and nothing
    fired, write one line:
    `Canon <release>: route <route>, families <list>, 0 fired`.
-8. **Stop** when every applicable `B` and `S` rule is satisfied, exempted with
+8. Stop when every applicable `B` and `S` rule is satisfied, exempted with
    evidence, or explicitly escalated. Do not expand scope or force unrequested
    changes.
 
@@ -148,21 +146,41 @@ Its Source cell prints `Release It!, ch. 5`. The
 [SOURCES.md](SOURCES.md#src-release-it) key resolves to the full
 bibliographic entry.
 
-Run these commands from the canon root (`<canon-path>`) to filter
-`meta/trigger-index.jsonl` by route key (routing-table label with spaces
-replaced by underscores), then pull only fired rows across lexicons (note the
-inline `<a name="...">` anchor immediately after each rule ID):
+Open the route shard directly when you have no Python tool. From the canon
+root (`<canon-path>`), the Python filter prints key fields for one route and
+exits with an error on an unknown route, missing file, or malformed JSON.
+For example, filter the database schema route and read any rows that fire.
 
 ```sh
-python3 -I -c 'import json,sys; rows=[r for r in map(json.loads, open("meta/trigger-index.jsonl", encoding="utf-8")) if sys.argv[1] in r["routes"]]; assert rows, f"unknown route: {sys.argv[1]}"; [print(r["id"], r["tier"]+"·"+r["phase"], r["lexicon"], ",".join(r["cards"]) or "-", ",".join(map(str, r["principles"])) or "-", r["trigger"], sep=" | ") for r in rows]' database_schema_or_migration
-grep -hE '^\| (RES-02|WEB-08)<' lexicons/*.md
+python3 -I - database_schema_or_migration <<'PY'
+import json
+import re
+import sys
+from pathlib import Path
+
+route = sys.argv[1]
+if not re.fullmatch(r"[a-z0-9_]+", route):
+    raise SystemExit(f"invalid route key: {route}")
+shards = Path("meta/routes")
+path = shards / f"{route}.jsonl" if shards.is_dir() else Path("meta/trigger-index.jsonl")
+if not path.is_file():
+    raise SystemExit(f"missing trigger data for route {route}: {path}")
+with path.open(encoding="utf-8") as stream:
+    rows = [row for row in map(json.loads, stream) if route in row["routes"]]
+if not rows:
+    raise SystemExit(f"unknown route: {route}")
+for row in rows:
+    print(row["id"], row["tier"] + "·" + row["phase"], row["lexicon"],
+          ",".join(row["cards"]) or "-",
+          ",".join(map(str, row["principles"])) or "-", row["trigger"],
+          row.get("source_state", "-"), sep=" | ")
+PY
+grep -hE '^\| (MODEL-01|PG-01)<' lexicons/*.md
 ```
 
-When Python is unavailable, filter the index with raw JSON `grep` (about 19 to
-134 KB by route):
-`grep '"database_schema_or_migration"' meta/trigger-index.jsonl || echo "unknown route" >&2`.
-On tags before `v0.28.0` (which have no trigger index), scan Trigger cells with
-`awk -F'|' '/^\| (MODEL|DATA|STOR)-/ {print $2 "|" $3}' lexicons/engineering.md`.
+On older tags with a monolithic index and no Python tool, run
+`grep '"database_schema_or_migration"' meta/trigger-index.jsonl`.
+On tags before `v0.28.0`, scan Trigger cells in the routed families directly.
 
 ## Lexicons
 
@@ -258,150 +276,16 @@ lexicon's code.
 
 ## Pin and verify
 
-Install or update only; skip this section during routine reviews.
-
-For a local copy, download the tag archive (about 842 KB) and unpack it once
-into the visible folder `heuristics-canon-<tag>` in the directory that holds
-your project. Keep it beside the project, never inside the project tree or in
-a hidden directory such as `~/.cache`. Read rows from those files with `grep`
-or a file reader. Do not use a web page summary for row text:
+Use this tag with [Pin and verify][install-pin] in `INSTALL.md`.
 
 ```sh
-tag=v0.29.0
-dir="../heuristics-canon-$tag"
-mkdir -p "$dir"
-curl -L "https://github.com/darce/heuristics-canon/archive/refs/tags/$tag.tar.gz" |
-  tar -xz --strip-components=1 -C "$dir"
-grep '^| RES-' "$dir/lexicons/engineering.md"
+tag=v0.30.0
 ```
-
-Resolve `$dir` once with `cd "$dir" && pwd` and give the printed full path to
-the agent; `../` points elsewhere from another working copy. If you cannot
-write beside the project, give the user these commands, ask for the folder's
-path, and use it; never use an inside-project or hidden folder.
-If neither you nor the user can save the folder (for example, a web chat with no
-file access), read the files as in [Read without a local copy](#read-without-a-local-copy).
-
-To make a fresh Git copy instead of using the archive above, clone the release
-tag:
-
-```sh
-git clone --branch "$tag" --depth 1 https://github.com/darce/heuristics-canon "$dir"
-```
-
-To verify a Git copy that is already a clone, fetch and check out the release
-tag:
-
-```sh
-git fetch --tags
-git checkout "$tag"
-shasum -a 256 lexicons/*.md
-find reasoning -type f 2>/dev/null | sort | xargs shasum -a 256
-```
-
-Run the check below from the root of the local tree. First change to the
-copy's folder with `cd "$dir"`, for an archive or a clone. Read the manifest's
-`schema` field to identify its format.
-Published tags use `heuristics-canon/release@1`, `@2`, `@4`, or `@5`; no tag
-uses `@3`. From `heuristics-canon/release@4`, the manifest maps each withdrawn
-rule ID to its successor. Schema `@5` carries `withdrawn_cards` (withdrawn
-cards and their successors) and adds `card_ids` (each reasoning card's stable
-ID, status, and slug). Every schema lists the full rule-ID set and per-file
-digests for lexicons. Schema `@1` (v0.1.0 to v0.13.0) lists nothing else, so
-its manifest cannot verify docs or reasoning cards. From schema `@2` (v0.14.0
-on), the manifest also lists per-file digests for docs and reasoning cards and
-a `sources` map; that map has three files in v0.14.0 and is empty in later
-tags.
-
-```sh
-python3 - <<'PY'
-import hashlib
-import json
-from pathlib import Path
-
-manifest = json.loads(Path("meta/release-manifest.json").read_text())
-missing_sections = []
-issues = []
-checked = 0
-for section in ("lexicons", "docs", "reasoning", "sources"):
-    if section not in manifest:
-        missing_sections.append(section)
-        continue
-    for path, entry in manifest[section].items():
-        checked += 1
-        try:
-            actual = hashlib.sha256(Path(path).read_bytes()).hexdigest()
-        except OSError:
-            issues.append(("MISSING", path))
-            continue
-        if actual != entry["sha256"]:
-            issues.append(("MISMATCH", path))
-
-if missing_sections:
-    print(f"not in this manifest: {', '.join(missing_sections)}")
-for kind, path in issues[:20]:
-    print(f"{kind} {path}")
-if len(issues) > 20:
-    print(f"... and {len(issues) - 20} more")
-if checked == 0:
-    print("no digests listed")
-    raise SystemExit(1)
-if issues:
-    raise SystemExit(1)
-print(f"all {checked} listed digests match")
-PY
-```
-
-This verifies that the copy contains every file listed in the manifest and
-that those files match its digests. A manifest covers only the maps it
-carries, which is why the check names the maps it did not find; an `@1`
-manifest does not cover docs or reasoning cards. It does not prove who
-published the release.
 
 ## Read without a local copy
 
-Use this secondary method only if neither you nor the user can save the folder
-or provide a saved-copy path. Use the local copy whenever it exists.
-Use only raw files at one pinned tag: `https://raw.githubusercontent.com/darce/heuristics-canon/<tag>/<path>`.
-Use that tag for every file. Use the user's tag or the latest release; say
-which. Never use `main`, a rendered github.com page, a search snippet, or a web
-summary for row text.
+Follow [Read without a local copy][install-raw] in `INSTALL.md` to fetch raw
+files from one pinned release tag.
 
-Follow [Apply the canon](#apply-the-canon); fetch each file only when selected
-by the prior step: `AGENTS.md` (routing table, lexicon list, phase codes) ->
-route-named lexicon files (routed family sections only) -> `PRINCIPLES.md`
-entries for kept rules -> `reasoning/` cards only when two or more kept rules
-share a card (if you cannot check shared cards without filtering the index,
-skip cards) -> `SOURCES.md` rows for cited sources.
-
-Fetch one family section from its `## N. FAM: Name` heading through the line
-before the next `## ` heading, with table headers. Each rule is one line starting
-`| FAM-NN`; keep each retained row whole and byte for byte: never split, trim,
-merge, reorder, or paraphrase it. If too large for context, keep its heading,
-table headers, and only whole rows whose triggers fire. Never load a whole large
-lexicon (about 25 KB to 340 KB) or load `meta/trigger-index.jsonl` (~851 KB)
-whole into context.
-
-Label each chunk with release, file, and anchor. Before use, check that it
-starts at the heading, each kept row has six cells and ends with `|`, and the
-last row is complete. A summary, prose without table lines, or truncated row
-is not row text. Fetch a smaller part if possible; otherwise ask the user to
-paste the section from its raw URL or attach it. Never fill gaps from memory;
-report unreadable rows. Drop sections whose triggers did not fire before
-fetching the next file. Refetch chunks that left context before citing them.
-
-Digests need full-file bytes. With a code tool, compute each fetched file's
-SHA-256 and compare it with `meta/release-manifest.json` at the same tag.
-Without one, report that rows were read from raw files at `<tag>` and digests
-were not verified.
-
-```text
-https://raw.githubusercontent.com/darce/heuristics-canon/<tag>/AGENTS.md
-https://raw.githubusercontent.com/darce/heuristics-canon/<tag>/lexicons/engineering.md
-
-canon <tag> lexicons/engineering.md#fam-res
-## 2. RES: Resilience & Failure Modes<a name="fam-res"></a>
-| ID | Trigger | Rule | Answers | T·P | Src |
-| --- | --- | --- | --- | --- | --- |
-| RES-NN | ... | ... | ... | ... | ... |
-```
+[install-pin]: INSTALL.md#pin-and-verify
+[install-raw]: INSTALL.md#read-without-a-local-copy

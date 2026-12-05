@@ -1,6 +1,6 @@
 {
   "schema": "heuristics-canon/release@5",
-  "version": "0.29.0",
+  "version": "0.30.0",
   "date": "2026-12-05",
   "rules": 1969,
   "principles": 20,
@@ -4023,25 +4023,139 @@
       "sha256": "978a0e2aefeed7190f19855d7a6d4d4825056a18e3680965285c6bd9ac0bb15a"
     },
     "NOTICE.md": {
-      "sha256": "ab9f10e96dbe4f5440061e819ee4625fa77ba7ca6cc9426e2f95b7add281529e"
+      "sha256": "b95f8ac4374bfe9a0cb7eac9f6e3f708e9a5d328d12ad86a1ce34fd681ca6281"
     },
     "README.md": {
-      "sha256": "4bed96ccc86d6218986bb731ad9ebb401d40ca1c729530e8dc1415101510640f"
+      "sha256": "690ba1ff5cf3044e14122647d1da03d9a588b488656bd9b30cc5c1b42c40ab9a"
     },
     "AGENTS.md": {
-      "sha256": "da3b5b77ca8fc21e3c2140c72f3536442d0d74a7b57069dad93a0131d8492b06"
+      "sha256": "613a0c14179f5e9d9fb02a2b30e8c5b14f00c1b9d12ff21adde78129878a16c5"
     },
     "GATE.md": {
-      "sha256": "3be305395dae46a5bcfed37ac853f8d26d8f6b160512df109cdf2230c7fcf580"
+      "sha256": "5dd647eec59c533c2c1de5335eb5c9ea822a310b7e654d3f859a1fc3a84d28a0"
+    },
+    "INSTALL.md": {
+      "sha256": "cfe96f154e6c818ddb397c2bc7b9308ef64717ba5f5b29ab163e5e32a895f1f9"
     },
     "CLAUDE.md": {
-      "sha256": "509452c6f05abefe86ba88d4d1d07c1c978bfc6eb1c1c4e5ae8d66ecd68a3361"
+      "sha256": "68e0fd4ac4fd22c4fa32f02e143fcc80f2958db3edc4858fc7dfa48c46739dcb"
     },
     "SOURCES.md": {
       "sha256": "150bfbe642406e738160ee403a88e439f025e548945acaea2e13017a01908102"
     },
     "meta/trigger-index.jsonl": {
-      "sha256": "94043d73fc02141519509a3d62b2261105c3eceac33e0257fac69abca5b63999"
+      "sha256": "733277ffe6fb8e6aa58d570727e810c768d668a948d6c9b769722a031c232889"
+    },
+    "meta/routes/agent_loop_change.jsonl": {
+      "sha256": "9c65ea63aa8c9d1aa3d9d2301b22274d6a202bf251211c80110c85a1460d8523"
+    },
+    "meta/routes/agent_session_or_skill_change.jsonl": {
+      "sha256": "fa1b395bbc18fcab0fd8a7b23e99612921b243a83299f74b90bdd490e7b6b864"
+    },
+    "meta/routes/agent_tool_side_effect_change.jsonl": {
+      "sha256": "6dcf20a09ee508fd363d242286849a06427ffe219a2f7e35f04f4f46c2d42955"
+    },
+    "meta/routes/ai_review_or_curation_ui.jsonl": {
+      "sha256": "de15706b43a00fefa6d0ecf63181df3631fb810f8f19bf73812a9442020933d1"
+    },
+    "meta/routes/algorithm_or_data_structure_choice.jsonl": {
+      "sha256": "16b0d7df969c28b08796a0ff65f65e7a6ced67b96138d35137d80103bb4b9ef5"
+    },
+    "meta/routes/architecture_proposal_or_adr.jsonl": {
+      "sha256": "4be3224b222d925f1150b65c7a41e09281330a1bc3a85e7a75ee180db742b51a"
+    },
+    "meta/routes/archival_description_or_catalogue_change.jsonl": {
+      "sha256": "e30a3022869bf0486c7f971244e93b40b4878ad0a4f3a28f9912a7a2e7cca965"
+    },
+    "meta/routes/batch_or_stream_worker.jsonl": {
+      "sha256": "2ef48ea2b0feeda4d3bc55ae7e154fa28c69180c9a60259a0778ea4af7de0408"
+    },
+    "meta/routes/brand_or_visual_identity_change.jsonl": {
+      "sha256": "e8d8c32db043982e3d90e111dd82c95548b39e49be21300c163aaf1ce2706396"
+    },
+    "meta/routes/canon_rule_or_card_change.jsonl": {
+      "sha256": "20480a0d02f6ee94bcb6f2c6d5c6ff423bb9d0d8af58543d2a6c7373be6de3a9"
+    },
+    "meta/routes/choosing_a_problem_or_research_direction.jsonl": {
+      "sha256": "d314d73df346220d4d5c8aebc58def5404d42c9e8300e2795cec3b52a7bdf171"
+    },
+    "meta/routes/codeowners_or_service_catalog_or_org_change.jsonl": {
+      "sha256": "f03fb4986f5290a3c95cbf19b3ea9d63b72104630224f4cd2434f1707870d49c"
+    },
+    "meta/routes/concurrency_or_async_code.jsonl": {
+      "sha256": "aa311e48665b21594d54417f14b13e63acd40d719c72146bc16c3f378c737c71"
+    },
+    "meta/routes/corpus_audit_or_population_rate_claim.jsonl": {
+      "sha256": "d3acc012e066795e275d3e3c446ee7d9d7795a994748328ef43cb444a9974e34"
+    },
+    "meta/routes/data_analysis_or_experiment.jsonl": {
+      "sha256": "d3b9fc1ed91b69388c2b157eb30bf3f8ce47bb11ea1f0a034e7582b836dd6333"
+    },
+    "meta/routes/database_schema_or_migration.jsonl": {
+      "sha256": "a74d78b0c76e36f8b62fea3a987e44664a07ab4cc0c0c4ef5ca5d27553624bd3"
+    },
+    "meta/routes/embedding_or_face_recognition_change.jsonl": {
+      "sha256": "3c420345eaec61e1eb6e97b472b60e22ac575f88fb106dd261a212b9d869010b"
+    },
+    "meta/routes/estimate_or_forecast_in_a_plan.jsonl": {
+      "sha256": "000df9b48b9b7abe98bd6079363186bc06b041c0e10ae53a5d11cd5db78bcd14"
+    },
+    "meta/routes/failing_test_or_incident_investigation.jsonl": {
+      "sha256": "edfcef54746be0f6a1dd99b3b6e9fa91c4d86931cc4027f7047e36b84caa30fe"
+    },
+    "meta/routes/generated_rule_index_or_registry_change.jsonl": {
+      "sha256": "56ea1a54ea3a3976639635f20ca351b7626159f7421f2c0ae1e0e5e41b507b1f"
+    },
+    "meta/routes/image_description_or_alt_text_change.jsonl": {
+      "sha256": "a02d9ed8a4f60351f3ebff6ee8687c34ff29d08f45744e66f3f357232aa645b0"
+    },
+    "meta/routes/index_or_query_change.jsonl": {
+      "sha256": "feb06de737b47319e339c7736a25f593ec7a94b18a6c7971b6abe103162a5773"
+    },
+    "meta/routes/model_weights_or_training_change.jsonl": {
+      "sha256": "a8fd8e5d0ab68b98c5d74e7ad69f8eb85e170036f0bc0ab13945bdf3c12d82e4"
+    },
+    "meta/routes/php_or_wordpress_change.jsonl": {
+      "sha256": "0409b723ed1659c97e220bfb7430d5b3912f1fe7cca670a81aea98ca98c7a5cd"
+    },
+    "meta/routes/pricing_positioning_or_launch.jsonl": {
+      "sha256": "7ed24f0001cf163ca30d36993319031bef70c09b6907b571941cc55dc864a442"
+    },
+    "meta/routes/prompt_or_generation_contract_change.jsonl": {
+      "sha256": "260d0ebd91f806089eba4fe28be54fba4ea36da44de19977c321247c999a7fa5"
+    },
+    "meta/routes/prose_or_documentation_change.jsonl": {
+      "sha256": "686150cb85eec671b4f607303a6981ee1ce897830319552c52a1cf238373a62d"
+    },
+    "meta/routes/public_naming_or_api_surface.jsonl": {
+      "sha256": "f5c219fa841617a58ded2aab20ae875fae72a363c7ac0729eb7573c89bcda229"
+    },
+    "meta/routes/rag_corpus_or_index_change.jsonl": {
+      "sha256": "af99cd38de29a1487f2c9a17124a07cf14518594e360d2a954e456c8089b8fae"
+    },
+    "meta/routes/rag_retrieval_or_reranking_change.jsonl": {
+      "sha256": "ccc4b89b936046f267a4609981b830bc14cfa6a92db232c669f38473b7cc977e"
+    },
+    "meta/routes/release_or_deploy_change.jsonl": {
+      "sha256": "64a233cea0b26f529b200486f86f69a5188bcc7dc124049edff4c01dea46976a"
+    },
+    "meta/routes/security_sensitive_change.jsonl": {
+      "sha256": "f7fd0cec89eb5fac9bcfc13a031f62b1b8a8552f1346e8ebdb3a6628fc322a1e"
+    },
+    "meta/routes/strategy_or_product_bet.jsonl": {
+      "sha256": "669ed85a3e30e222e892121c30492d7076a3988eedca2ae0ee357f65aed226cb"
+    },
+    "meta/routes/task_decomposition_or_wave_plan.jsonl": {
+      "sha256": "4982d41489dce4d69af632386255dfca0f22ac74713b84123912d6a53c3d5910"
+    },
+    "meta/routes/ui_or_frontend_change.jsonl": {
+      "sha256": "da419c4aec0fe39facdf30c9c625fac4caf1c462016583a0c20b99032fb7b803"
+    },
+    "meta/routes/usability_evaluation_or_metric.jsonl": {
+      "sha256": "f9d8af6ac4ed033b383724b8e874d28791902b725f52b4d56860c03c16d7327f"
+    },
+    "meta/routes/video_timeline_segmentation_change.jsonl": {
+      "sha256": "dd77abb5285060b0b417234fba053ce4c8018aaf95a91c287cfedd36725288a0"
     }
   },
   "reasoning": {

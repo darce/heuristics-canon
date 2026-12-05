@@ -47,9 +47,9 @@ Each lexicon is a Markdown table, and each row is one rule:
 
 The tier sets how hard a rule is:
 
-- **B** blocks the work until you fix the issue or record an exemption.
-- **S** is a strong default with named exemptions.
-- **J** calls for your judgment.
+- `B` blocks the work until you fix the issue or record an exemption.
+- `S` is a strong default with named exemptions.
+- `J` calls for your judgment.
 
 Across lexicons, these labels keep the same action meaning, but the consequence
 bar that separates B from S is domain-specific. In security, B marks a missing
@@ -70,9 +70,8 @@ canon on routine edits.
 
 1. Pick a release tag from the [releases page](https://github.com/darce/heuristics-canon/releases).
 2. Download or clone that tag into a visible folder named `heuristics-canon-<tag>`
-   beside your project, not inside the project tree or a hidden cache. Verify
-   its file checksums once when installing or updating; exact commands and the
-   verification script are in [AGENTS.md: Pin and verify](AGENTS.md#pin-and-verify).
+   beside your project. Verify its file checksums once when installing or
+   updating with the commands in [INSTALL.md].
 3. Embed [GATE.md](GATE.md) in your project's agent instructions, or paste the
    prompt below once with the folder's full path as `<canon-path>`. If your
    harness auto-loads a harness-specific file instead of `AGENTS.md`, such as
@@ -93,10 +92,11 @@ or what I called it. A one-line change to a listed surface counts. "Review"
 alone is not a trigger; apply the same surface test to the change under review.
 If unsure whether a listed surface is touched, run Quick check. For anything
 else, skip it and do not mention it.
-When consulted, start at AGENTS.md, filter meta/trigger-index.jsonl by route,
-and open full rows only for fired triggers; never load the index or a lexicon
-file whole. Cite a rule only when it was kept after checking its Trigger cell
-and Answers question and it changed, blocked, exempted, or escalated a decision
+When consulted, start at AGENTS.md and read meta/routes/<route>.jsonl for each
+selected route. On older tags with only meta/trigger-index.jsonl, filter it by
+route. Open full rows only for fired triggers. Keep full indexes and lexicon
+files out of context. Cite a rule only when it was kept after checking its
+Trigger cell and Answers question and it changed, blocked, exempted, or escalated a decision
 in this turn. Zero firing rules is a normal result; never stretch a trigger to
 fit compliant work. If a listed surface is touched (or a check was requested)
 and the copy is missing or unreadable, keep working unless I set a hard
@@ -107,22 +107,22 @@ not cite rows and write "Canon: not run (digest mismatch at <canon-path>)".
 
 Projects in the same parent directory can share one copy of a tag. If your
 agent cannot read local files, such as in a web chat, it can fetch raw files at
-the pinned tag instead; see
-[AGENTS.md: Read without a local copy](AGENTS.md#read-without-a-local-copy).
+the pinned tag. Fetch one `meta/routes/<route>.jsonl` shard to scan the route
+without Python. See [Read without a local copy][install-raw] in `INSTALL.md`.
 
 A gated review runs in two steps. [GATE.md](GATE.md) decides whether to consult
 the canon, and [AGENTS.md](AGENTS.md) picks the depth. Targeted changes take a
-**Quick check** that filters triggers by route and walks principles only on a
-tier-B hit; design proposals, evaluation plans, multi-surface changes, and
-explicit full reviews take the **Full protocol** with cross-domain principles
-and reasoning cards:
+**Quick check** that scans one route and walks principles only on a tier-B
+hit. Design proposals, evaluation plans, multi-surface changes, and explicit
+full reviews take the **Full protocol** with cross-domain principles and
+reasoning cards.
 
 ```text
   you                                    the agent
   ---                                    ---------
   "Check this launch brief               checks GATE.md (claims surface matches)
    against the canon."              -->  opens AGENTS.md -> routes to pricing positioning or launch
-                                         filters meta/trigger-index.jsonl by route
+                                         reads meta/routes/pricing_positioning_or_launch.jsonl
                                          opens full rows only for fired triggers
                                          edits the brief where a rule applies
                                     <--  the edited brief and a short list:
@@ -197,7 +197,7 @@ mistakes:
 - Do not paste canon pointers into every routine or per-task skill; keep one
   trigger gate at the project root for high-stakes surfaces.
 - Do not copy static rule-ID lists or `no canon row` placeholders into skill
-  prose; let the agent query `meta/trigger-index.jsonl` on demand.
+  prose. Let the agent open the relevant route shard on demand.
 - Do not turn a missing or digest-mismatched canon copy into a hard stop in
   automation unless you explicitly want a stop-gate; fail open and log
   `Canon: not run` once.
@@ -209,14 +209,23 @@ mistakes:
 | Path | What it is |
 |---|---|
 | [GATE.md](GATE.md) | Standalone trigger gate: which surfaces consult the canon and which skip it |
-| [AGENTS.md](AGENTS.md) | Agent guide: Two Depths (Quick check vs Full protocol), 37 artifact routes, phase codes, and pinning |
+| [AGENTS.md](AGENTS.md) | Agent guide with two review depths, 37 artifact routes, and phase codes |
+| [INSTALL.md] | Installation, checksum verification, and raw-file access |
+| [CLAUDE.md](CLAUDE.md) | Short instructions for agents opening the canon directory |
 | [lexicons/](lexicons/) | 1,969 rules in 12 domain files, grouped into 75 families, keyed by permanent ID |
-| `meta/trigger-index.jsonl` | Per-rule data-only index (851 KB; filter by route) of IDs, routes, cards, principles, triggers, and questions |
+| `meta/routes/<route>.jsonl` | 37 data-only shards for scanning one route at a time (20.111 to 143.362 KB raw, 6.603 to 57.423 KB with the Python filter in `AGENTS.md`) |
+| `meta/trigger-index.jsonl` | Full data-only index (904.822 KB) for tools that query across routes |
 | [PRINCIPLES.md](PRINCIPLES.md) | 20 convergence principles: failures that rules from unrelated fields describe in different words |
 | [reasoning/](reasoning/) | 32 reasoning cards: optional decision depth when several rules share one trade-off |
 | [SOURCES.md](SOURCES.md) | Bibliography registry for 288 published works and 3 unsourced practice labels |
 | [GRAPH.md](GRAPH.md) | Cross-reference graph showing how the lexicons connect |
 | [NOTICE.md](NOTICE.md) | License, attribution, and file-checksum rules |
+
+Sizes use decimal KB (1,000 bytes). Trigger data includes rule IDs, routes,
+cards, principles, triggers, and review questions. The `source_state` field
+flags published citations (`published`), unsourced practice (`practice_label`),
+discovery provenance only (`discovery_only`), or a proposed control whose
+primary passage has yet to be verified (`hypothesis_unverified`).
 
 The 12 lexicons cover accessibility, business and marketing, depiction, design,
 engineering, epistemics, graph theory, interaction and UX, ML systems,
@@ -245,8 +254,11 @@ steps.
 ## License and sources
 
 [NOTICE.md](NOTICE.md) covers licensing, attribution, and checksum
-verification. The rules, principles, cards, entrypoint docs, and trigger index
+verification. The rules, principles, cards, entrypoint docs, and trigger data
 are licensed under CC BY 4.0. The repository publishes data only, ships no
 executables, and includes SHA-256 file checksums in
 `meta/release-manifest.json`. The license does not cover the works listed in
 [SOURCES.md](SOURCES.md); obtain those through ordinary legal channels.
+
+[INSTALL.md]: INSTALL.md
+[install-raw]: INSTALL.md#read-without-a-local-copy
