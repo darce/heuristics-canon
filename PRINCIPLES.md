@@ -334,11 +334,11 @@ On 2026-10-03, the W13 writing-tropes ingest (`efafbf7a794c` → `ca0c65c8c078`)
 
 Compact protocol for tools and reviewers. Human orientation is above; do not treat this section as a second essay.
 
-1. Route the artifact and keep only rules whose triggers are observed.
+1. Route the artifact via `AGENTS.md` and filter `meta/trigger-index.jsonl` by route; keep a row only when you can quote the line that satisfies its `Trigger` cell and its `Answers` question fails or is unknown. Rows carrying an unsourced practice label or `*Hypothesis — primary passage unverified; proposed control.*` still apply at their stated tier (tier `J` for hypothesis rows) without implying primary-source authority.
 2. For each retained rule, find the numbered principles that cite it and load sibling rules from unrelated domains.
 3. Ask whether a sibling exposes the same mechanism in a form the artifact's native vocabulary concealed. Count independent economies, not repeated rows from one author.
 4. If two applicable rules oppose, partition by surface, object, or sequence. Do not average them. If they watch one failure at different stages, keep both as an amplification.
-5. When several retained IDs share a mechanism, open matching cards in the reasoning tree. Cards deepen the decision; they do not replace rows.
-6. State the action, evidence, disconfirmer, and next feedback boundary; cite the rule IDs. Stop when the decision is supported or explicitly deferred.
+5. Open a reasoning card only when two or more kept rules list it (via the index `cards` field, in ascending slug order). Read `Observable triggers` and `Exemptions and boundaries` first; close the card if no Observable trigger holds or an exemption or boundary applies. Otherwise apply `Required action` and `Verification`. Cards deepen the decision; they do not replace rows.
+6. Name the decision, the evidence supporting it, what would prove it wrong, and the next feedback check; cite only rule IDs that changed, blocked, exempted, or escalated the decision. Stop when the decision is supported or explicitly deferred.
 
 Forces are navigation groups only. Wrong proxy is not a shaped sample; least privilege is not dual control; falsification is not evidence timing; a commit gate is not step size. Open the principle that matches the failure you actually see.

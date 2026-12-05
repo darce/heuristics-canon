@@ -17,6 +17,9 @@ substitute for original works.
   Rule IDs, Principles, Evidence / source slugs. Imperative checks, partitions,
   and resolvable links live here.
 
+Agents also check `Observable triggers` and `Exemptions and boundaries` first
+as applicability gates before acting on `Required action`.
+
 Do not paste the same paragraphs into README, AGENTS, PRINCIPLES, and cards.
 Rows hold triggers and tiers; principles hold cross-domain navigation; cards
 hold multi-rule decision synthesis. Prefer one causal mechanism per card; do
@@ -288,4 +291,8 @@ substitute for the original work.
 
 Apply the [`WRIT`](../lexicons/writing.md#fam-writ) family to card prose: plain
 diction, sparse markup, few em dashes, no bold-first bullet theater, no fractal
-section previews. Prefer checkable nouns over intensifiers.
+section previews. Prefer checkable nouns over intensifiers, write concrete
+verb-plus-artifact actions (for example, "pass arguments through a no-shell
+API" rather than "preserve invocation hygiene"), and aim under 12 KB for new
+cards (corpus median 9.6 KB; existing larger cards are grandfathered) so cards
+do not crowd working context.

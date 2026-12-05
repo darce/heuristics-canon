@@ -1,19 +1,21 @@
 # Heuristics canon
 
-A library of more than 1,800 short, checkable rules for software work and for
-the writing, marketing, and decisions around it. Nearly every rule is distilled
-from a book, paper, or standard, and cites it. A small number with no published
-source yet, fewer than fifty, are labelled unsourced practice until a source is
-found.
+A library of 1,969 short, checkable rules across 12 domains for software
+engineering, writing, product strategy, security, and judgment under
+uncertainty. Nearly every rule comes from one of 288 published books, papers,
+or standards listed in [SOURCES.md](SOURCES.md). Twenty-seven rules carry an
+unsourced practice label in [SOURCES.md](SOURCES.md), 25 with no published work
+beside it, and 7 tier-J security rules are marked as unverified-passage
+hypotheses; all apply at their stated tier.
 
 That makes the canon a grounding layer for planning, writing, and review. It
-holds the cited evidence a decision can be checked against, so a
+holds the cited evidence you or your agent check a decision against, so a
 recommendation rests on a source you can open rather than on someone's say-so.
 It does not run the work, pick your tools, or decide for you. The person or
 agent doing the work still chooses which rules apply.
 
-A rule names something you can see in the work, says what to do about it, and
-gives you one question to ask. Every rule has a permanent ID, such as
+A rule names something you can observe in the work, says what to do about it,
+and gives you one question to ask. Every rule has a permanent ID, such as
 `RES-02`, so a person or a tool can cite it in a review, a plan, or a commit
 message instead of restating the argument.
 
@@ -21,7 +23,7 @@ message instead of restating the argument.
 
 You are reading a marketing brief before it goes to an agency. Its proof of
 demand is a survey in which people said they would buy. That matches
-[GTM-01](lexicons/business-marketing.md#gtm-01), **ask them to buy**: stated
+[GTM-01](lexicons/business-marketing.md#gtm-01), **Ask them to buy**: stated
 intent is not demand. GTM-01 is tier B, so the brief waits until it shows paid
 intent, such as a pre-order or a paid pilot, or carries a written exemption.
 You write `[GTM-01]` in the margin and move on to the next line.
@@ -45,17 +47,17 @@ Each lexicon is a Markdown table, and each row is one rule:
 
 The tier sets how hard a rule is:
 
-- **B** blocks the work until the issue is handled or explicitly exempted.
+- **B** blocks the work until you fix the issue or record an exemption.
 - **S** is a strong default with named exemptions.
 - **J** calls for your judgment.
 
 Across lexicons, these labels keep the same action meaning, but the consequence
-bar that separates B from S is domain-specific. The security lexicon uses B for
-an omission that is exploitable or causes data loss or an authorization bypass;
-business and marketing uses B for a violation that is existential or
-irreversible. When a route crosses lexicons, read each rule against the Tier
-bar in its owning lexicon. A B in one domain is a blocker under that domain's
-bar, not a cross-domain severity ranking.
+bar that separates B from S is domain-specific. In security, B marks a missing
+safeguard that risks an exploit, data loss, or an authorization bypass. In
+business and marketing, B marks an existential or irreversible mistake. When a
+route crosses lexicons, read each rule against the Tier bar in its owning
+lexicon. A B in one domain is a blocker under that domain's bar, not a
+cross-domain severity ranking.
 
 Rules are evidence-backed defaults. They do not override your judgment, the
 facts in front of you, or a documented exemption.
@@ -68,11 +70,14 @@ canon on routine edits.
 
 1. Pick a release tag from the [releases page](https://github.com/darce/heuristics-canon/releases).
 2. Download or clone that tag into a visible folder named `heuristics-canon-<tag>`
-   beside your project (never inside the project tree or a hidden cache), and
-   verify its digests once when installing or updating. Exact commands and the
+   beside your project, not inside the project tree or a hidden cache. Verify
+   its file checksums once when installing or updating; exact commands and the
    verification script are in [AGENTS.md: Pin and verify](AGENTS.md#pin-and-verify).
-3. Embed [GATE.md](GATE.md) in your project's agent instructions, or tell your
-   agent once using the folder's full path as `<canon-path>`:
+3. Embed [GATE.md](GATE.md) in your project's agent instructions, or paste the
+   prompt below once with the folder's full path as `<canon-path>`. If your
+   harness auto-loads a harness-specific file instead of `AGENTS.md`, such as
+   `CLAUDE.md`, embed [GATE.md](GATE.md)'s text there or import the project
+   file that holds it so the gate is not silently skipped.
 
 ```text
 A read-only copy of the heuristics canon, release <tag>, is at <canon-path>.
@@ -84,29 +89,41 @@ evaluation data, metrics, splits, or thresholds; exported names, routes, flags,
 or wire formats; an architecture proposal or ADR; or a claim about results,
 safety, security, or performance, consult it. Also consult it whenever I ask
 for a canon check. Judge by what the change touches, never by size, file count,
-or what I called it. "Review" alone is not a trigger; apply the same surface
-test to the change under review. For anything else, skip it and do not mention
-it.
-When consulted, start at AGENTS.md, read rows from the local files (never web
-summaries or memory), and cite only rules that changed, blocked, exempted, or
-escalated a decision in this turn. Zero firing rules is a valid result. If a
-listed surface is touched and the copy is missing or unreadable, keep working
-and write "Canon: not run (unavailable at <canon-path>)" once.
+or what I called it. A one-line change to a listed surface counts. "Review"
+alone is not a trigger; apply the same surface test to the change under review.
+If unsure whether a listed surface is touched, run Quick check. For anything
+else, skip it and do not mention it.
+When consulted, start at AGENTS.md, filter meta/trigger-index.jsonl by route,
+and open full rows only for fired triggers; never load the index or a lexicon
+file whole. Cite a rule only when it was kept after checking its Trigger cell
+and Answers question and it changed, blocked, exempted, or escalated a decision
+in this turn. Zero firing rules is a normal result; never stretch a trigger to
+fit compliant work. If a listed surface is touched (or a check was requested)
+and the copy is missing or unreadable, keep working unless I set a hard
+stop-gate, and write "Canon: not run (unavailable at <canon-path>)" or "Canon:
+not run (unreadable at <canon-path>)" once; on a manifest digest mismatch, do
+not cite rows and write "Canon: not run (digest mismatch at <canon-path>)".
 ```
 
 Projects in the same parent directory can share one copy of a tag. If your
-assistant cannot read local files (for example, in a web chat), it can fetch raw
-files at the pinned tag instead; see
+agent cannot read local files, such as in a web chat, it can fetch raw files at
+the pinned tag instead; see
 [AGENTS.md: Read without a local copy](AGENTS.md#read-without-a-local-copy).
 
-A review on a gated surface then goes like this:
+A gated review runs in two steps. [GATE.md](GATE.md) decides whether to consult
+the canon, and [AGENTS.md](AGENTS.md) picks the depth. Targeted changes take a
+**Quick check** that filters triggers by route and walks principles only on a
+tier-B hit; design proposals, evaluation plans, multi-surface changes, and
+explicit full reviews take the **Full protocol** with cross-domain principles
+and reasoning cards:
 
 ```text
   you                                    the agent
   ---                                    ---------
-  "Check this campaign brief             checks GATE.md (claims surface matches)
-   against the canon."              -->  opens AGENTS.md -> routes to claims
-                                         scans Trigger cells, opens fired rows
+  "Check this launch brief               checks GATE.md (claims surface matches)
+   against the canon."              -->  opens AGENTS.md -> routes to pricing positioning or launch
+                                         filters meta/trigger-index.jsonl by route
+                                         opens full rows only for fired triggers
                                          edits the brief where a rule applies
                                     <--  the edited brief and a short list:
                                          each change, and the rule ID behind it
@@ -120,10 +137,25 @@ rule and decide in under a minute.
 
 You say what the work is and, if it helps, where to look. The agent chooses
 which rules to read. Here are three requests, each with the rules an agent
-might cite on a typical draft.
+might cite on a typical draft or diff.
 
-**A campaign brief** that promises awareness, leans on a survey, and has a
-clever tagline:
+**A backend pull request** spanning two routes (security and concurrency) that
+adds an endpoint with an unverified object ID, an HTTP call with no timeout,
+and a dual write to SQL plus a search index:
+
+```text
+Check this endpoint change against the heuristics canon.
+```
+
+```text
+WEB-08   B  handler query    uses path ID without checking owner       verify tenant/owner before read or write
+RES-02   B  HTTP client      no request timeout configured             bound every blocking network wait
+DATA-14  B  save path        writes DB and search index independently  derive the index from the DB change log
+```
+
+**A campaign brief** spanning two routes (strategy and launch) that sets
+targets without naming an obstacle, leans on a survey, funds press before a
+conversion path, uses a pun title, and uses bare trust adjectives:
 
 ```text
 Review this campaign brief against the heuristics canon.
@@ -133,33 +165,22 @@ Review this campaign brief against the heuristics canon.
 STRAT-20  B  goals section    lists targets, never names the obstacle   say what stands in the way
 GTM-01    B  "demand" section survey says people would buy              get a paid pre-order first
 GTM-05    S  media plan       press spend before a way to convert       build the path, then buy press
-GTM-07    S  tagline          pun that needs explaining                 one feeling, said plainly
-CLM-04    B  claims           "secure" and "compliant" as adjectives    say how, where, and what fails
+GTM-07    S  campaign title   pun that needs explaining                 one feeling, said plainly
+CLM-04    S  claims           "secure" and "compliant" as adjectives    say how, where, and what fails
 ```
 
-**A launch plan** that shows only the path to a win and copies a rival's move:
-
-```text
-Check this launch plan against the canon. Focus on what could go wrong.
-```
-
-```text
-STRAT-02  B  whole plan   no section on how it fails            write the failure case first
-STRAT-05  S  rationale    "because the competitor just did it"  separate their reasons from ours
-STRAT-28  S  tactics      no guess at how the rival responds    write their likely reaction
-```
-
-**A blog post** with the usual tells of machine-written prose:
+**A blog post** with manufactured contrast pivots, vague magnitude words, and
+misplaced em-dashes:
 
 ```text
 Edit this post with the canon's writing rules. Keep my argument.
 ```
 
 ```text
-WRIT-30  S  27 em dashes                          vary the punctuation
-WRIT-07  B  three "not X, it's Y" pivots          keep one
-WRIT-05  S  "crucial, pivotal, evolving" cluster  one concrete claim
-CLM-04   B  "secure" as a bare adjective          mechanism, location, failure
+WRIT-07  B  three "not X, it's Y" pivots             keep at most one
+WRIT-05  S  "significant, notable" without numbers   state the measured size
+WRIT-30  S  em-dash creates a misleading parse       reposition or replace the punctuation
+CLM-04   S  "secure" as a bare adjective             mechanism, location, failure
 ```
 
 A good answer cites a handful of IDs, each beside a concrete line, and says
@@ -168,49 +189,64 @@ not ask the agent to cite rules just to prove it read the canon. Twenty rules
 for a one-page brief means the agent read too much. Ask it to keep only the
 rules whose trigger it can point to.
 
+### Integration pitfalls
+
+When wiring the canon into your project's agent setup, avoid four common
+mistakes:
+
+- Do not paste canon pointers into every routine or per-task skill; keep one
+  trigger gate at the project root for high-stakes surfaces.
+- Do not copy static rule-ID lists or `no canon row` placeholders into skill
+  prose; let the agent query `meta/trigger-index.jsonl` on demand.
+- Do not turn a missing or digest-mismatched canon copy into a hard stop in
+  automation unless you explicitly want a stop-gate; fail open and log
+  `Canon: not run` once.
+- Do not write prose checklists for checks a linter or CLI refusal can enforce
+  deterministically.
+
 ## What is inside
 
 | Path | What it is |
 |---|---|
-| [lexicons/](lexicons/) | The rules: one file per domain, grouped by family, keyed by ID |
-| [PRINCIPLES.md](PRINCIPLES.md) | Failures that rules from unrelated fields describe in different words |
-| [reasoning/](reasoning/) | Reasoning cards: optional depth for one shared decision |
-| [SOURCES.md](SOURCES.md) | The bibliography: every work a rule cites |
-| [GRAPH.md](GRAPH.md) | A picture of how the lexicons refer to each other |
-| [GATE.md](GATE.md) | The compact trigger gate: which surfaces consult the canon and which skip it |
-| [AGENTS.md](AGENTS.md) | The guide for tools: how to apply, route, scan triggers, and verify digests |
-| `meta/trigger-index.jsonl` | Compact data-only index of IDs, routes, cards, triggers, and review questions |
-| [NOTICE.md](NOTICE.md) | What is licensed, and on what terms |
+| [GATE.md](GATE.md) | Standalone trigger gate: which surfaces consult the canon and which skip it |
+| [AGENTS.md](AGENTS.md) | Agent guide: Two Depths (Quick check vs Full protocol), 37 artifact routes, phase codes, and pinning |
+| [lexicons/](lexicons/) | 1,969 rules in 12 domain files, grouped into 75 families, keyed by permanent ID |
+| `meta/trigger-index.jsonl` | Per-rule data-only index (851 KB; filter by route) of IDs, routes, cards, principles, triggers, and questions |
+| [PRINCIPLES.md](PRINCIPLES.md) | 20 convergence principles: failures that rules from unrelated fields describe in different words |
+| [reasoning/](reasoning/) | 32 reasoning cards: optional decision depth when several rules share one trade-off |
+| [SOURCES.md](SOURCES.md) | Bibliography registry for 288 published works and 3 unsourced practice labels |
+| [GRAPH.md](GRAPH.md) | Cross-reference graph showing how the lexicons connect |
+| [NOTICE.md](NOTICE.md) | License, attribution, and file-checksum rules |
 
-The twelve lexicons cover accessibility; business and marketing; depiction
-(what a description may claim about what it depicts); design; engineering;
-epistemics (judgment under uncertainty); graph theory; interaction and UX;
-ML systems; planning; security; and writing. Within a lexicon, rules are
-grouped into families with short prefixes, such as
+The 12 lexicons cover accessibility, business and marketing, depiction, design,
+engineering, epistemics, graph theory, interaction and UX, ML systems,
+planning, security, and writing. Depiction sets what a description may claim
+about what it depicts; epistemics covers judgment under uncertainty. Within
+each lexicon, rules are grouped into families with short prefixes, such as
 [`RES`](lexicons/engineering.md#fam-res) for resilience or
 [`WRIT`](lexicons/writing.md#fam-writ) for writing.
 
 ## Principles and reasoning cards
 
-The one-line rule is the default. Two optional layers add depth when a
-decision needs it.
+Most reviews stop at the one-line rule. When a trade-off spans several rules,
+[PRINCIPLES.md](PRINCIPLES.md) and [reasoning/](reasoning/) add depth.
 
-- **Principles.** [PRINCIPLES.md](PRINCIPLES.md) records failures that rules
-  from unrelated fields describe in different words. When a rule you applied
-  appears there, the rules beside it are independent checks of the same
-  failure, so a question about a database schema can draw on evidence about
-  forms, contracts, or experiments. Treat them as a second opinion, not as
-  extra citations.
-- **Reasoning cards.** A card in [reasoning/](reasoning/) covers one decision
-  that several rules share. It sets out the triggers, the failure, the action,
-  the tensions, and how to verify the result. There are over thirty.
+[PRINCIPLES.md](PRINCIPLES.md) records 20 failures that rules from unrelated
+fields describe in different words. When a rule you applied appears there, the
+rules beside it offer independent checks of the same failure, so a database
+schema review can draw on evidence from forms, contracts, or experiments. Treat
+those sibling rules as a second opinion rather than extra citations.
 
-## Licence and sources
+The 32 cards in [reasoning/](reasoning/) each cover one trade-off that several
+rules share. Each card lays out its triggers, causal mechanism, required action,
+competing pressures, evidence that would refute the rule, and verification
+steps.
 
-The text of the rules, principles, and cards is licensed under CC BY 4.0, as
-[NOTICE.md](NOTICE.md) explains. The licence does not cover the works listed
-in [SOURCES.md](SOURCES.md); obtain those through ordinary legal channels.
+## License and sources
 
-Tools and integrators should read [AGENTS.md](AGENTS.md). It holds the routing
-table and phase codes and, for teams that need a review to be repeatable,
-explains how to pin a release and verify its digests.
+[NOTICE.md](NOTICE.md) covers licensing, attribution, and checksum
+verification. The rules, principles, cards, entrypoint docs, and trigger index
+are licensed under CC BY 4.0. The repository publishes data only, ships no
+executables, and includes SHA-256 file checksums in
+`meta/release-manifest.json`. The license does not cover the works listed in
+[SOURCES.md](SOURCES.md); obtain those through ordinary legal channels.

@@ -11,6 +11,9 @@ to do, and how to check.
 | Human | Title, Scope, Observable triggers, Causal mechanism, Predicted failure, Worked example, Exemptions and boundaries, Non-claims |
 | Agent / integrator | Required action, Tensions, Disconfirmers, Verification, Rule IDs, Principles, Evidence / source slugs |
 
+Agents also check `Observable triggers` and `Exemptions and boundaries` first
+as applicability gates before acting on `Required action`.
+
 Schema and anti-reconstruction rules: [CONTRACT.md](CONTRACT.md). Apply cards
 with the progressive-retrieval steps in [AGENTS.md](../AGENTS.md).
 
@@ -21,15 +24,19 @@ rule row  ->  reasoning card  ->  original source
  (lexicon)     (this tree)         (publisher copy)
 ```
 
-1. Start with the rule row that matches what changed.
-2. Open a card when several retained rules share one mechanism, or when a
-   principle join makes the multi-domain picture clearer.
+1. Start with the rule rows that fired after filtering `meta/trigger-index.jsonl`
+   by route.
+2. Open a card only when two or more kept rules list it (check the `cards`
+   field in `meta/trigger-index.jsonl`), once each in ascending slug order.
+   Read `Observable triggers` and `Exemptions and boundaries` first; close the
+   card if no Observable trigger holds or an exemption or boundary applies.
+   Otherwise apply `Required action` and `Verification`.
 3. Go to the original work only when you need primary text. Obtain it through
    ordinary legal channels. [SOURCES.md](../SOURCES.md) names the works; it is
    not a substitute for them.
 
-Cards do not replace rows. A card without a relevant trigger is inert. Cards
-are selective pilots, not full coverage of every principle or force.
+Cards do not replace rows and do not override row tiers or source-state labels.
+Cards are selective pilots, not full coverage of every principle or force.
 
 ## Cards in this tree
 

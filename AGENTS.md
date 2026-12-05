@@ -13,15 +13,17 @@ Card format: [reasoning/CONTRACT.md](reasoning/CONTRACT.md). Card inventory:
 
 Use one of two depths:
 
-- Quick check (default for targeted code changes touching a listed surface):
-  match one route, scan only the ID and Trigger cells of its families (via
-  `meta/trigger-index.jsonl` or the `awk` command below), read full rows only
+- Quick check (default for targeted changes not listed under Full protocol):
+  match one route, filter `meta/trigger-index.jsonl` by that route via a local
+  retrieval CLI (if your project provides one) or the bounded command below
+  (never load the ~851 KB index or any lexicon file whole), open full rows only
   for fired triggers, and stop if nothing fires. Skip cross-domain
   `PRINCIPLES.md` sibling walks unless a tier-B trigger fires.
 - Full protocol (for design proposals, ADRs, evaluation or experiment plans,
   multi-surface changes, or an explicit full-review request): run Steps 1 to 8
   below, including [PRINCIPLES.md](PRINCIPLES.md) cross-domain siblings and
-  every matching reasoning card.
+  matching reasoning cards, while still filtering the index and opening only
+  fired rows.
 
 ## Consumer contract
 
@@ -40,6 +42,12 @@ Use one of two depths:
   rule; it does not skip it.
 - Rules are evidence-backed defaults. They do not override the task, observed
   facts, or a documented exemption.
+- Consumer integration boundaries: route once at the project root gate
+  ([GATE.md](GATE.md)) rather than embedding canon pointers, static rule-ID
+  lists, or `(no canon row)` placeholders in routine or per-task skills. Never
+  make a missing or digest-mismatched canon copy a hard stop in automation
+  unless the operator explicitly sets one, and keep deterministic checks in
+  code or lints rather than prose checklists.
 
 ## Apply the canon
 
@@ -52,45 +60,66 @@ trigger scan  ->  rule row  ->  reasoning card  ->  original source
 
 1. **Route.** Match what the change touches to the
    [routing table](#routing-by-artifact); a rule fires on what changed, not on
-   its file type. If the first route does not fit, try one other route, then
-   stop. When no route matches, write `Canon <release>: no route matched` if a
-   check was requested, and nothing otherwise. Write `0 fired` only after
-   reading the Trigger cells of that route's families.
-2. **Scan only the listed families.** Pull only the `ID` and `Trigger` cells
-   for the route's families (from `meta/trigger-index.jsonl` or the `awk`
-   command under [Read and cite a row](#read-and-cite-a-row)), filtered by
-   phase bucket when helpful. Never load a whole lexicon file (~25 KB to
-   340 KB) on a targeted edit.
-3. **Keep the rows that fire.** Open full rows only for observable triggers in
-   the artifact. Read the whole row, especially exemptions and tier. If the
-   source cannot be traced or does not support the mechanism, report a corpus
-   defect instead of citing the rule as authority.
+   its file type. Under Quick check, if the first route does not fit, try one
+   other route, then stop; under Full protocol for multi-surface changes, scan
+   each touched route. When no route matches, write
+   `Canon <release>: no route matched` if a check was requested, and nothing
+   otherwise. Write `0 fired` only after reading the Trigger cells of that
+   route's families.
+2. **Filter the trigger index by route.** Route keys in
+   `meta/trigger-index.jsonl` are the routing-table labels with spaces replaced
+   by underscores (for example, `database_schema_or_migration`). Use a local
+   retrieval CLI over `meta/trigger-index.jsonl` when your project provides
+   one, or run the bounded filter under
+   [Read and cite a row](#read-and-cite-a-row) (output is about 6 to 53 KB
+   depending on route), narrowed by phase bucket when helpful. Never load the
+   whole index (~851 KB) or a whole lexicon file (~25 KB to 340 KB) in either
+   Quick check or Full protocol.
+3. **Keep only rows that fire on the artifact.** Keep a row when you can quote
+   the line in the target artifact that satisfies its `Trigger` cell and the
+   row's `Answers` question has a failing or unknown answer there; otherwise
+   drop it silently and never stretch a trigger to fit compliant work. A kept
+   `B` row leaves only by fix, documented exemption, or escalation. Read the
+   whole row, especially exemptions and tier. Distinguish source states cleanly:
+   - A broken anchor or a `Source` slug that does not resolve in `SOURCES.md`
+     is a corpus defect: report it instead of citing the rule as authority.
+   - Rows explicitly marked as unsourced practice (`bootstrap`,
+     `agent-operations`, `video-pipeline-practice`) still apply at their stated
+     tier; cite their source as `practice label` per Step 7.
+   - Rows whose `Rule` cell contains `*Hypothesis — primary passage unverified;
+     proposed control.*` apply at tier `J`: evaluate the risk in context (a
+     context-poor agent still escalates a `J` rule) and cite with
+     `hypothesis; primary passage unverified`.
 4. **Check principles (Full protocol, or Quick check on a tier-B hit).** If
    [PRINCIPLES.md](PRINCIPLES.md) lists a kept rule, retrieve its siblings from
    unrelated domains and look for the same mechanism in the new material.
    Siblings are mechanism checks, not votes and not a checklist. See
    [Agent application](PRINCIPLES.md#agent-application).
-5. **Open cards.** For each kept rule ID, open every reasoning card whose
-   `## Rule IDs` section lists it, once each, in ascending slug order. Do not
-   stop at the first match. Apply each card's verification section. A card
-   whose trigger did not fire is inert, and cards do not cover every
-   principle.
+5. **Open cards (Full protocol).** Open a reasoning card only when two or more
+   kept rules list it (check the `cards` field in `meta/trigger-index.jsonl`),
+   once each in ascending slug order. Read `Observable triggers` and
+   `Exemptions and boundaries` first; close the card if no Observable trigger
+   holds or an exemption or boundary applies. Otherwise apply `Required action`
+   and `Verification` (and resolve any listed `Tensions`). Cards do not cover
+   every principle.
 6. **Resolve conflicts.** When two rules pull in opposite directions,
    partition them by surface, object, or sequence. If no partition works,
    record a contextual judgment; do not average the rules. When two rules
    watch the same failure at different stages, apply both.
-7. **Cite.** Cite a rule only when its observable trigger changed, blocked,
-   exempted, or escalated a decision in this turn. Re-read the local row in
-   this turn before citing it; never cite from memory, from an earlier turn
-   after compaction, or from this file. Do not cite unfired rules or card slugs
-   alone; citation count is not review quality. Beside each `[FAM-NN]`, give
-   the bold rule name, the `Source` cell verbatim (saying "practice label" for
-   `bootstrap`, `agent-operations`, or `video-pipeline-practice`, and never
-   adding a chapter or book the cell does not carry), a short verbatim quote
-   from the `Trigger` cell, and the concrete file/line where it shows. Keep
-   each citation under 60 words. Read the release version from
-   `meta/release-manifest.json` and name `Canon <release>` once per report.
-   When families were scanned and nothing fired, write one line:
+7. **Cite.** Cite a rule only when it was kept under Step 3 and changed,
+   blocked, exempted, or escalated a decision in this turn. Re-read
+   the local row in this turn before citing it; never cite from memory, from an
+   earlier turn after compaction, or from this file. Do not cite unfired rules
+   or card slugs alone; citation count is not review quality. Beside each
+   `[FAM-NN]`, give the bold rule name, the `Source` cell verbatim (saying
+   "practice label" for `bootstrap`, `agent-operations`, or
+   `video-pipeline-practice`, adding "hypothesis; primary passage unverified"
+   when the row carries that marker, and never adding a chapter or book the
+   cell does not carry), a short verbatim quote from the `Trigger` cell, and
+   the concrete file/line where it shows. Keep each citation under 60 words.
+   Read the release version from `meta/release-manifest.json` and name
+   `Canon <release>` once per report. When a route was scanned and nothing
+   fired, write one line:
    `Canon <release>: route <route>, families <list>, 0 fired`.
 8. **Stop** when every applicable `B` and `S` rule is satisfied, exempted with
    evidence, or explicitly escalated. Do not expand scope or force unrequested
@@ -119,13 +148,21 @@ Its Source cell prints `Release It!, ch. 5`. The
 [SOURCES.md](SOURCES.md#src-release-it) key resolves to the full
 bibliographic entry.
 
-To scan Trigger cells first, then pull only fired rows from the command line:
+Run these commands from the canon root (`<canon-path>`) to filter
+`meta/trigger-index.jsonl` by route key (routing-table label with spaces
+replaced by underscores), then pull only fired rows across lexicons (note the
+inline `<a name="...">` anchor immediately after each rule ID):
 
 ```sh
-grep '"database_schema_or_migration"' meta/trigger-index.jsonl
-awk -F'|' '/^\| (MODEL|DATA|STOR)-/ {print $2 "|" $3}' lexicons/engineering.md
-grep -E '^\| (RES-02|DATA-14) ' lexicons/engineering.md
+python3 -I -c 'import json,sys; rows=[r for r in map(json.loads, open("meta/trigger-index.jsonl", encoding="utf-8")) if sys.argv[1] in r["routes"]]; assert rows, f"unknown route: {sys.argv[1]}"; [print(r["id"], r["tier"]+"·"+r["phase"], r["lexicon"], ",".join(r["cards"]) or "-", ",".join(map(str, r["principles"])) or "-", r["trigger"], sep=" | ") for r in rows]' database_schema_or_migration
+grep -hE '^\| (RES-02|WEB-08)<' lexicons/*.md
 ```
+
+When Python is unavailable, filter the index with raw JSON `grep` (about 19 to
+134 KB by route):
+`grep '"database_schema_or_migration"' meta/trigger-index.jsonl || echo "unknown route" >&2`.
+On tags before `v0.28.0` (which have no trigger index), scan Trigger cells with
+`awk -F'|' '/^\| (MODEL|DATA|STOR)-/ {print $2 "|" $3}' lexicons/engineering.md`.
 
 ## Lexicons
 
@@ -223,14 +260,14 @@ lexicon's code.
 
 Install or update only; skip this section during routine reviews.
 
-For a local copy, download the tag archive (about 630 KB) and unpack it once
+For a local copy, download the tag archive (about 842 KB) and unpack it once
 into the visible folder `heuristics-canon-<tag>` in the directory that holds
 your project. Keep it beside the project, never inside the project tree or in
 a hidden directory such as `~/.cache`. Read rows from those files with `grep`
 or a file reader. Do not use a web page summary for row text:
 
 ```sh
-tag=v0.28.0
+tag=v0.29.0
 dir="../heuristics-canon-$tag"
 mkdir -p "$dir"
 curl -L "https://github.com/darce/heuristics-canon/archive/refs/tags/$tag.tar.gz" |
@@ -333,15 +370,17 @@ summary for row text.
 Follow [Apply the canon](#apply-the-canon); fetch each file only when selected
 by the prior step: `AGENTS.md` (routing table, lexicon list, phase codes) ->
 route-named lexicon files (routed family sections only) -> `PRINCIPLES.md`
-entries for kept rules -> `reasoning/README.md` (cards whose `## Rule IDs` list
-a kept rule) -> those cards -> `SOURCES.md` rows for cited sources.
+entries for kept rules -> `reasoning/` cards only when two or more kept rules
+share a card (if you cannot check shared cards without filtering the index,
+skip cards) -> `SOURCES.md` rows for cited sources.
 
 Fetch one family section from its `## N. FAM: Name` heading through the line
 before the next `## ` heading, with table headers. Each rule is one line starting
 `| FAM-NN`; keep each retained row whole and byte for byte: never split, trim,
 merge, reorder, or paraphrase it. If too large for context, keep its heading,
 table headers, and only whole rows whose triggers fire. Never load a whole large
-lexicon (about 25 KB to 330 KB).
+lexicon (about 25 KB to 340 KB) or load `meta/trigger-index.jsonl` (~851 KB)
+whole into context.
 
 Label each chunk with release, file, and anchor. Before use, check that it
 starts at the heading, each kept row has six cells and ends with `|`, and the
