@@ -54,8 +54,9 @@ full rule-ID set and per-file digests for lexicons. Schema `@1` (v0.1.0 to
 v0.13.0) covers lexicon files only. From schema `@2` (v0.14.0 on), the manifest
 also lists per-file digests for docs and reasoning cards and a `sources` map.
 That map has three files in v0.14.0 and is empty in later tags. The `docs` map
-includes checksums for `INSTALL.md`, `CLAUDE.md`, and each route shard in
-releases that publish those files. The same check covers all listed paths.
+includes checksums for `INSTALL.md`, `CLAUDE.md`, each route shard,
+`meta/routes.json`, and `meta/principles.json` in releases that publish them.
+The same check covers all listed paths.
 
 ```sh
 python3 - <<'PY'
@@ -111,16 +112,19 @@ state which tag you used. Read row text only from those raw files.
 Follow [Apply the canon](AGENTS.md#apply-the-canon), fetching each file only
 as the previous step calls for it.
 
-1. Read the routing table in `AGENTS.md`. Replace spaces in the selected
-   route label with underscores to get its key.
+1. Read the routing table in `AGENTS.md` or the route index in
+   `meta/routes.json`. Replace spaces in the selected route label with
+   underscores to get its key.
 2. Open the raw file `meta/routes/<route>.jsonl` at your pinned tag. The 37
-   data-only shards range from 20.111 to 143.362 KB. The Python filter in
-   `AGENTS.md` prints 6.603 to 57.423 KB of key fields. In web chat, read the
+   data-only shards range from about 20 to 145 KB. The
+   [Python filter](#filter-a-route-shard) prints about 7 to 60 KB of key fields. In web chat, read the
    shard directly. Scan its triggers, check `source_state`, and fetch full rows
    only for candidates that fire. On older tags with only
    `meta/trigger-index.jsonl`, filter it by route. If the tag predates the
    trigger index, scan Trigger cells in the routed families.
-3. Fetch `PRINCIPLES.md` entries for kept rules when the protocol calls for them.
+3. Use `meta/principles.json` for compact principle lookup when available,
+   then fetch `PRINCIPLES.md` entries for kept rules when the protocol calls
+   for them.
 4. Fetch a `reasoning/` card when the trigger data shows that at least two
    kept rules share it and the protocol calls for cards.
 5. Fetch `SOURCES.md` rows for cited sources.
@@ -157,3 +161,41 @@ canon <tag> lexicons/engineering.md#fam-res
 | --- | --- | --- | --- | --- | --- |
 | RES-NN | ... | ... | ... | ... | ... |
 ```
+
+## Filter a route shard
+
+Open the route shard directly when you have no Python tool. From the canon
+root (`<canon-path>`), the Python filter prints key fields for one route and
+exits with an error on an unknown route, missing file, or malformed JSON.
+For example, filter the database schema route and read any rows that fire.
+
+```sh
+python3 -I - database_schema_or_migration <<'PY'
+import json
+import re
+import sys
+from pathlib import Path
+
+route = sys.argv[1]
+if not re.fullmatch(r"[a-z0-9_]+", route):
+    raise SystemExit(f"invalid route key: {route}")
+shards = Path("meta/routes")
+path = shards / f"{route}.jsonl" if shards.is_dir() else Path("meta/trigger-index.jsonl")
+if not path.is_file():
+    raise SystemExit(f"missing trigger data for route {route}: {path}")
+with path.open(encoding="utf-8") as stream:
+    rows = [row for row in map(json.loads, stream) if route in row["routes"]]
+if not rows:
+    raise SystemExit(f"unknown route: {route}")
+for row in rows:
+    print(row["id"], row["tier"] + "·" + row["phase"], row["lexicon"],
+          ",".join(row["cards"]) or "-",
+          ",".join(map(str, row["principles"])) or "-", row["trigger"],
+          row.get("source_state", "-"), sep=" | ")
+PY
+grep -hE '^\| (MODEL-01|PG-01)<' lexicons/*.md
+```
+
+On older tags with a monolithic index and no Python tool, run
+`grep '"database_schema_or_migration"' meta/trigger-index.jsonl`.
+On tags before `v0.28.0`, scan Trigger cells in the routed families directly.

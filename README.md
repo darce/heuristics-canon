@@ -2,11 +2,12 @@
 
 A library of 1,969 short, checkable rules across 12 domains for software
 engineering, writing, product strategy, security, and judgment under
-uncertainty. Nearly every rule comes from one of 288 published books, papers,
-or standards listed in [SOURCES.md](SOURCES.md). Twenty-seven rules carry an
-unsourced practice label in [SOURCES.md](SOURCES.md), 25 with no published work
-beside it, and 7 tier-J security rules are marked as unverified-passage
-hypotheses; all apply at their stated tier.
+uncertainty. Nearly every rule draws on a published book, paper, or standard.
+The registry's 291 entries comprise 287 published works, one discovery-only
+entry (`ai-writing-tropes`), and three unsourced practice labels. Twenty-seven
+rules carry a practice label, 25 with no published work beside it. Seven tier-J
+security rules are marked as unverified-passage hypotheses. All apply at
+their stated tier. [SOURCES.md](SOURCES.md)
 
 That makes the canon a grounding layer for planning, writing, and review. It
 holds the cited evidence you or your agent check a decision against, so a
@@ -80,28 +81,24 @@ canon on routine edits.
 
 ```text
 A read-only copy of the heuristics canon, release <tag>, is at <canon-path>.
-Before you decide or approve anything that touches access control, secrets, or
-untrusted input reaching SQL, a shell, a path, a template, or a prompt; locks,
-shared state, retries, timeouts, or ordering; a database schema, migration, or
-data deletion; prompts, tool definitions, skills, or agent instructions;
-evaluation data, metrics, splits, or thresholds; exported names, routes, flags,
-or wire formats; an architecture proposal or ADR; or a claim about results,
-safety, security, or performance, consult it. Also consult it whenever I ask
-for a canon check. Judge by what the change touches, never by size, file count,
-or what I called it. A one-line change to a listed surface counts. "Review"
-alone is not a trigger; apply the same surface test to the change under review.
+Consult it before you decide or approve anything that touches access control, secrets, or untrusted input reaching SQL, a shell, a path, a template, or a prompt; locks, shared state, retries, timeouts, or ordering; a database schema, migration, query, index, or data deletion; prompts, tool definitions, skills, RAG/retrieval, or agent instructions; evaluation data, metrics, splits, or thresholds; exported names, routes, flags, or wire formats; an architecture proposal, ADR, or delivery plan; or a claim about results, safety, security, or performance.
+Also consult it whenever I ask for a canon check. Judge by what the change
+touches, never by size, file count, or what I called it. A one-line change to
+a listed surface counts. "Review" alone is not a trigger; apply the same
+surface test to the change under review.
 If unsure whether a listed surface is touched, run Quick check. For anything
 else, skip it and do not mention it.
-When consulted, start at AGENTS.md and read meta/routes/<route>.jsonl for each
-selected route. On older tags with only meta/trigger-index.jsonl, filter it by
-route. Open full rows only for fired triggers. Keep full indexes and lexicon
+When consulted, start at AGENTS.md. Pick route keys in meta/routes.json or the
+routing table in AGENTS.md and read meta/routes/<route>.jsonl for each selected
+route. On older tags with only meta/trigger-index.jsonl, filter it by route.
+Open full rows only for fired triggers. Keep full trigger indexes and lexicon
 files out of context. Cite a rule only when it was kept after checking its
-Trigger cell and Answers question and it changed, blocked, exempted, or escalated a decision
-in this turn. Zero firing rules is a normal result; never stretch a trigger to
-fit compliant work. If a listed surface is touched (or a check was requested)
-and the copy is missing or unreadable, keep working unless I set a hard
-stop-gate, and write "Canon: not run (unavailable at <canon-path>)" or "Canon:
-not run (unreadable at <canon-path>)" once; on a manifest digest mismatch, do
+Trigger cell and Answers question and it changed, blocked, exempted, or
+escalated a decision in this turn. Zero firing rules is a normal result; never
+stretch a trigger to fit compliant work. If a listed surface is touched (or a
+check was requested) and the copy is missing or unreadable, keep working unless
+I set a hard stop-gate, and write "Canon: not run (unavailable at <canon-path>)"
+or "Canon: not run (unreadable at <canon-path>)" once; on a manifest digest mismatch, do
 not cite rows and write "Canon: not run (digest mismatch at <canon-path>)".
 ```
 
@@ -121,7 +118,7 @@ reasoning cards.
   you                                    the agent
   ---                                    ---------
   "Check this launch brief               checks GATE.md (claims surface matches)
-   against the canon."              -->  opens AGENTS.md -> routes to pricing positioning or launch
+   against the canon."              -->  opens AGENTS.md -> routes to pricing_positioning_or_launch
                                          reads meta/routes/pricing_positioning_or_launch.jsonl
                                          opens full rows only for fired triggers
                                          edits the brief where a rule applies
@@ -213,11 +210,13 @@ mistakes:
 | [INSTALL.md] | Installation, checksum verification, and raw-file access |
 | [CLAUDE.md](CLAUDE.md) | Short instructions for agents opening the canon directory |
 | [lexicons/](lexicons/) | 1,969 rules in 12 domain files, grouped into 75 families, keyed by permanent ID |
-| `meta/routes/<route>.jsonl` | 37 data-only shards for scanning one route at a time (20.111 to 143.362 KB raw, 6.603 to 57.423 KB with the Python filter in `AGENTS.md`) |
-| `meta/trigger-index.jsonl` | Full data-only index (904.822 KB) for tools that query across routes |
+| `meta/routes.json` | Machine-readable index of route keys, families, and shard paths (about 11 KB) |
+| `meta/routes/<route>.jsonl` | 37 shards for scanning one route at a time (about 20 to 145 KB raw, about 7 to 60 KB with the Python filter in [INSTALL.md](INSTALL.md#filter-a-route-shard)) |
+| `meta/trigger-index.jsonl` | Full data-only index for tools that query across routes (about 905 KB) |
+| `meta/principles.json` | Machine-readable index of principles and their sibling rule IDs (about 4 KB) |
 | [PRINCIPLES.md](PRINCIPLES.md) | 20 convergence principles: failures that rules from unrelated fields describe in different words |
 | [reasoning/](reasoning/) | 32 reasoning cards: optional decision depth when several rules share one trade-off |
-| [SOURCES.md](SOURCES.md) | Bibliography registry for 288 published works and 3 unsourced practice labels |
+| [SOURCES.md](SOURCES.md) | Registry of 287 published works, one discovery-only provenance entry, and three unsourced practice labels |
 | [GRAPH.md](GRAPH.md) | Cross-reference graph showing how the lexicons connect |
 | [NOTICE.md](NOTICE.md) | License, attribution, and file-checksum rules |
 

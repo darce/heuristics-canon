@@ -6,7 +6,7 @@ A claim earns a place in a lexicon when it is useful in its own domain. It earns
 
 Read this file to understand how the corpus thinks. Cite a principle when a single-domain rule fires and you want its cross-domain corroboration: a session that reaches for [[PROD-09]](lexicons/business-marketing.md#prod-09) should also get [[A11Y-22]](lexicons/accessibility.md#a11y-22), because both require the artifact to satisfy a written contract.
 
-Principles explain and navigate. Operational triggers, actions, tensions, and checks live on mechanism cards in the reasoning tree when a multi-rule decision needs more depth. Agents: use the compact [Agent application](#agent-application) protocol at the end of this file.
+Principles explain and navigate. Operational triggers, actions, tensions, and checks live on mechanism cards in the reasoning tree when a multi-rule decision needs more depth. Agents: read `meta/principles.json` (~3 KB) for compact principle-to-rule-ID lookups without loading this 36 KB essay, or follow the compact [Agent application](#agent-application) protocol below when deeper explanation is needed.
 
 ## Forces at a glance
 
@@ -324,8 +324,6 @@ An amplification is the opposite of a tension: two sources watch one failure fro
 
 A convergence is the mechanism by which a claim earns a place in this file. A rule enters a lexicon with its source as provenance and its tier set by how hard the rule binds — **B**locker, **S**hould, **J**udgment — not by how much evidence stands behind it: as of 2026-08-15 the mean number of sources per rule is the same at all three tiers. What climbs is the *claim*, not the tier: when a second, unrelated source is found to have reached it independently, that arrival is recorded here. This file is not a summary of the lexicons: it is the record of those independent arrivals, and the index a reader uses to pull a rule's cross-domain siblings into a decision that only named one domain.
 
-On 2026-10-03, the W13 writing-tropes ingest (`efafbf7a794c` → `ca0c65c8c078`) yielded `new_asserted_pairs=0`, `new_wired_pairs=0`, `new_prose_only_pairs=0`, and `new_wiring_rate=not applicable`.
-
 ---
 
 ## Agent application
@@ -335,7 +333,7 @@ On 2026-10-03, the W13 writing-tropes ingest (`efafbf7a794c` → `ca0c65c8c078`)
 Compact protocol for tools and reviewers. Human orientation is above; do not treat this section as a second essay.
 
 1. Route the artifact via `AGENTS.md` and filter `meta/trigger-index.jsonl` by route; keep a row only when you can quote the line that satisfies its `Trigger` cell and its `Answers` question fails or is unknown. Rows carrying an unsourced practice label or `*Hypothesis — primary passage unverified; proposed control.*` still apply at their stated tier (tier `J` for hypothesis rows) without implying primary-source authority.
-2. For each retained rule, find the numbered principles that cite it and load sibling rules from unrelated domains.
+2. For each retained rule, look up the numbered principles that cite it in `meta/principles.json` (or this file on older tags) and load sibling rules from unrelated domains.
 3. Ask whether a sibling exposes the same mechanism in a form the artifact's native vocabulary concealed. Count independent economies, not repeated rows from one author.
 4. If two applicable rules oppose, partition by surface, object, or sequence. Do not average them. If they watch one failure at different stages, keep both as an amplification.
 5. Open a reasoning card only when two or more kept rules list it (via the index `cards` field, in ascending slug order). Read `Observable triggers` and `Exemptions and boundaries` first; close the card if no Observable trigger holds or an exemption or boundary applies. Otherwise apply `Required action` and `Verification`. Cards deepen the decision; they do not replace rows.

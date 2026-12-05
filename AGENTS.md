@@ -1,13 +1,10 @@
 # Agent guide
 
-This repository is a citation target. The project that sent you here decides
-when to consult the canon and whether a missing copy blocks work. If it gave no
-trigger list, read [GATE.md](GATE.md). This file says how to apply the canon,
-not when.
+The project that sent you here decides when to consult the canon and whether a
+missing copy blocks work. Use [GATE.md](GATE.md) if it supplied no trigger list.
 
-For people: [README.md](README.md). Standalone gate: [GATE.md](GATE.md).
-Card format: [reasoning/CONTRACT.md](reasoning/CONTRACT.md). Card inventory:
-[reasoning/README.md](reasoning/README.md).
+See the [overview](README.md), [card inventory](reasoning/README.md), and
+[card format](reasoning/CONTRACT.md).
 
 ## Before you read further
 
@@ -53,21 +50,19 @@ trigger scan  ->  rule row  ->  reasoning card  ->  original source
 (meta/routes/)    (lexicons/)   (reasoning/)        (publisher's copy)
 ```
 
-1. Route. Match what the change touches to the
-   [routing table](#routing-by-artifact); a rule fires on what changed, not on
-   its file type. Under Quick check, if the first route does not fit, try one
-   other route, then stop; under Full protocol for multi-surface changes, scan
-   each touched route. When no route matches, write
-   `Canon <release>: no route matched` if a check was requested, and nothing
-   otherwise. Write `0 fired` only after reading the Trigger cells of that
+1. Route. Use `meta/routes.json` (about 11 KB) or the
+   [routing table](#routing-by-artifact) to match what the change touches to a
+   route key. Under Quick check, if the first route does not fit, try one
+   other route, then stop. Under Full protocol, scan each touched route. If no
+   route matches, write `Canon <release>: no route matched` only when a check
+   was requested. Write `0 fired` only after reading the Trigger cells of that
    route's families.
-2. Read `meta/routes/<route>.jsonl` for the selected route. Form the route key
-   by replacing spaces in its routing-table label with underscores, for
-   example `database_schema_or_migration`. The 37 data-only shards range from
-   20.111 to 143.362 KB. Open a shard directly in web chat or use a local
-   retrieval CLI. The [Python filter](#read-and-cite-a-row) prints 6.603 to
-   57.423 KB of key fields. On older tags with only `meta/trigger-index.jsonl`,
-   filter it by route. Keep full indexes and lexicon files out of context.
+2. Read `meta/routes/<route>.jsonl` for the selected key, such as
+   `database_schema_or_migration`. The 37 shards range from about 20 to 145 KB.
+   Open the shard directly or print about 7 to 60 KB of key fields with the
+   [Python filter](INSTALL.md#filter-a-route-shard). On older tags with only
+   `meta/trigger-index.jsonl`, filter it by route. Keep full trigger indexes
+   and lexicon files out of context.
 3. Keep only rows that fire on the artifact. Keep a row when you can quote
    the line in the target artifact that satisfies its `Trigger` cell and the
    row's `Answers` question has a failing or unknown answer there; otherwise
@@ -88,11 +83,11 @@ trigger scan  ->  rule row  ->  reasoning card  ->  original source
      `J` and cite with `hypothesis; primary passage unverified`.
 
    For older indexes without `source_state`, read the markers in the full row.
-4. Check principles (Full protocol, or Quick check on a tier-B hit). If
-   [PRINCIPLES.md](PRINCIPLES.md) lists a kept rule, retrieve its siblings from
-   unrelated domains and look for the same mechanism in the new material.
-   Siblings are mechanism checks, not votes and not a checklist. See
-   [Agent application](PRINCIPLES.md#agent-application).
+4. Check principles (Full protocol, or Quick check on a tier-B hit). Look up
+   kept rule IDs in `meta/principles.json` (about 4 KB). Retrieve siblings from
+   unrelated domains and check the new material for the same mechanism. Open
+   [PRINCIPLES.md](PRINCIPLES.md) for a deeper explanation or to find siblings
+   on an older tag without the index.
 5. Open cards (Full protocol). Open a reasoning card only when two or more
    kept rules list it (check the `cards` field in the trigger data),
    once each in ascending slug order. Read `Observable triggers` and
@@ -146,62 +141,13 @@ Its Source cell prints `Release It!, ch. 5`. The
 [SOURCES.md](SOURCES.md#src-release-it) key resolves to the full
 bibliographic entry.
 
-Open the route shard directly when you have no Python tool. From the canon
-root (`<canon-path>`), the Python filter prints key fields for one route and
-exits with an error on an unknown route, missing file, or malformed JSON.
-For example, filter the database schema route and read any rows that fire.
+Use [Filter a route shard](INSTALL.md#filter-a-route-shard) to print one route's
+key fields, or open the shard directly. From the canon root, pull the full
+rows for fired IDs, such as `MODEL-01` and `PG-01`.
 
 ```sh
-python3 -I - database_schema_or_migration <<'PY'
-import json
-import re
-import sys
-from pathlib import Path
-
-route = sys.argv[1]
-if not re.fullmatch(r"[a-z0-9_]+", route):
-    raise SystemExit(f"invalid route key: {route}")
-shards = Path("meta/routes")
-path = shards / f"{route}.jsonl" if shards.is_dir() else Path("meta/trigger-index.jsonl")
-if not path.is_file():
-    raise SystemExit(f"missing trigger data for route {route}: {path}")
-with path.open(encoding="utf-8") as stream:
-    rows = [row for row in map(json.loads, stream) if route in row["routes"]]
-if not rows:
-    raise SystemExit(f"unknown route: {route}")
-for row in rows:
-    print(row["id"], row["tier"] + "·" + row["phase"], row["lexicon"],
-          ",".join(row["cards"]) or "-",
-          ",".join(map(str, row["principles"])) or "-", row["trigger"],
-          row.get("source_state", "-"), sep=" | ")
-PY
 grep -hE '^\| (MODEL-01|PG-01)<' lexicons/*.md
 ```
-
-On older tags with a monolithic index and no Python tool, run
-`grep '"database_schema_or_migration"' meta/trigger-index.jsonl`.
-On tags before `v0.28.0`, scan Trigger cells in the routed families directly.
-
-## Lexicons
-
-<!-- BEGIN GENERATED LEXICONS -->
-
-| Lexicon | Rule families |
-|---|---|
-| [`lexicons/accessibility.md`](lexicons/accessibility.md) | [A11Y](lexicons/accessibility.md#fam-a11y) |
-| [`lexicons/business-marketing.md`](lexicons/business-marketing.md) | [STRAT](lexicons/business-marketing.md#fam-strat) · [PROD](lexicons/business-marketing.md#fam-prod) · [AIPX](lexicons/business-marketing.md#fam-aipx) · [GTM](lexicons/business-marketing.md#fam-gtm) · [NEG](lexicons/business-marketing.md#fam-neg) · [BOOT](lexicons/business-marketing.md#fam-boot) · [CLM](lexicons/business-marketing.md#fam-clm) |
-| [`lexicons/depiction.md`](lexicons/depiction.md) | [ATTRIB](lexicons/depiction.md#fam-attrib) · [BOUND](lexicons/depiction.md#fam-bound) |
-| [`lexicons/design-aesthetics.md`](lexicons/design-aesthetics.md) | [IDNT](lexicons/design-aesthetics.md#fam-idnt) · [TYPE](lexicons/design-aesthetics.md#fam-type) · [COL](lexicons/design-aesthetics.md#fam-col) · [LAY](lexicons/design-aesthetics.md#fam-lay) · [BRND](lexicons/design-aesthetics.md#fam-brnd) |
-| [`lexicons/engineering.md`](lexicons/engineering.md) | [AGT](lexicons/engineering.md#fam-agt) · [RES](lexicons/engineering.md#fam-res) · [CON](lexicons/engineering.md#fam-con) · [DATA](lexicons/engineering.md#fam-data) · [MODEL](lexicons/engineering.md#fam-model) · [STOR](lexicons/engineering.md#fam-stor) · [FLOW](lexicons/engineering.md#fam-flow) · [PERF](lexicons/engineering.md#fam-perf) · [REF](lexicons/engineering.md#fam-ref) · [TEST](lexicons/engineering.md#fam-test) · [DBG](lexicons/engineering.md#fam-dbg) · [DIAG](lexicons/engineering.md#fam-diag) · [OBS](lexicons/engineering.md#fam-obs) · [API](lexicons/engineering.md#fam-api) · [DOM](lexicons/engineering.md#fam-dom) · [ARCH](lexicons/engineering.md#fam-arch) · [ALG](lexicons/engineering.md#fam-alg) · [NAME](lexicons/engineering.md#fam-name) · [UI](lexicons/engineering.md#fam-ui) · [RLSE](lexicons/engineering.md#fam-rlse) |
-| [`lexicons/epistemics.md`](lexicons/epistemics.md) | [FORE](lexicons/epistemics.md#fam-fore) · [NDM](lexicons/epistemics.md#fam-ndm) · [BIAS](lexicons/epistemics.md#fam-bias) · [RSCH](lexicons/epistemics.md#fam-rsch) · [MEAS](lexicons/epistemics.md#fam-meas) · [EXP](lexicons/epistemics.md#fam-exp) |
-| [`lexicons/graph-theory.md`](lexicons/graph-theory.md) | [GRPH](lexicons/graph-theory.md#fam-grph) |
-| [`lexicons/interaction-ux.md`](lexicons/interaction-ux.md) | [PERC](lexicons/interaction-ux.md#fam-perc) · [COG](lexicons/interaction-ux.md#fam-cog) · [NAV](lexicons/interaction-ux.md#fam-nav) · [INT](lexicons/interaction-ux.md#fam-int) · [FORM](lexicons/interaction-ux.md#fam-form) · [HAI](lexicons/interaction-ux.md#fam-hai) · [VIZ](lexicons/interaction-ux.md#fam-viz) · [UXR](lexicons/interaction-ux.md#fam-uxr) |
-| [`lexicons/ml-systems.md`](lexicons/ml-systems.md) | [MLDATA](lexicons/ml-systems.md#fam-mldata) · [EMB](lexicons/ml-systems.md#fam-emb) · [IDX](lexicons/ml-systems.md#fam-idx) · [EVAL](lexicons/ml-systems.md#fam-eval) · [AUDIT](lexicons/ml-systems.md#fam-audit) · [CAL](lexicons/ml-systems.md#fam-cal) · [DRIFT](lexicons/ml-systems.md#fam-drift) · [SERVE](lexicons/ml-systems.md#fam-serve) · [FAIR](lexicons/ml-systems.md#fam-fair) · [PROV](lexicons/ml-systems.md#fam-prov) · [HITL](lexicons/ml-systems.md#fam-hitl) · [TRACK](lexicons/ml-systems.md#fam-track) · [VSEG](lexicons/ml-systems.md#fam-vseg) · [COST](lexicons/ml-systems.md#fam-cost) · [FM](lexicons/ml-systems.md#fam-fm) · [RAG](lexicons/ml-systems.md#fam-rag) |
-| [`lexicons/planning.md`](lexicons/planning.md) | [OPS](lexicons/planning.md#fam-ops) · [TEAM](lexicons/planning.md#fam-team) |
-| [`lexicons/security.md`](lexicons/security.md) | [SEC](lexicons/security.md#fam-sec) · [WEB](lexicons/security.md#fam-web) · [PHP](lexicons/security.md#fam-php) · [WP](lexicons/security.md#fam-wp) · [PG](lexicons/security.md#fam-pg) · [SECD](lexicons/security.md#fam-secd) |
-| [`lexicons/writing.md`](lexicons/writing.md) | [WRIT](lexicons/writing.md#fam-writ) |
-
-<!-- END GENERATED LEXICONS -->
 
 ## Phase codes
 
@@ -232,45 +178,45 @@ lexicon's code.
 
 <!-- BEGIN GENERATED ROUTES -->
 
-| Changed artifact | Consult families |
+| Route key | Families |
 |---|---|
-| database schema or migration | [MODEL](lexicons/engineering.md#fam-model) · [DATA](lexicons/engineering.md#fam-data) · [STOR](lexicons/engineering.md#fam-stor) · [PG](lexicons/security.md#fam-pg) |
-| index or query change | [STOR](lexicons/engineering.md#fam-stor) · [DATA](lexicons/engineering.md#fam-data) · [PERF](lexicons/engineering.md#fam-perf) |
-| batch or stream worker | [FLOW](lexicons/engineering.md#fam-flow) · [RES](lexicons/engineering.md#fam-res) · [OBS](lexicons/engineering.md#fam-obs) · [COST](lexicons/ml-systems.md#fam-cost) |
-| architecture proposal or adr | [ARCH](lexicons/engineering.md#fam-arch) · [DOM](lexicons/engineering.md#fam-dom) · [TEAM](lexicons/planning.md#fam-team) · [PERF](lexicons/engineering.md#fam-perf) · [FORE](lexicons/epistemics.md#fam-fore) · [NDM](lexicons/epistemics.md#fam-ndm) · [BIAS](lexicons/epistemics.md#fam-bias) |
-| codeowners or service catalog or org change | [TEAM](lexicons/planning.md#fam-team) · [ARCH](lexicons/engineering.md#fam-arch) · [DOM](lexicons/engineering.md#fam-dom) |
-| concurrency or async code | [CON](lexicons/engineering.md#fam-con) · [DATA](lexicons/engineering.md#fam-data) · [RES](lexicons/engineering.md#fam-res) |
-| security sensitive change | [SEC](lexicons/security.md#fam-sec) · [WEB](lexicons/security.md#fam-web) · [SECD](lexicons/security.md#fam-secd) · [PG](lexicons/security.md#fam-pg) |
-| ui or frontend change | [PERC](lexicons/interaction-ux.md#fam-perc) · [COG](lexicons/interaction-ux.md#fam-cog) · [NAV](lexicons/interaction-ux.md#fam-nav) · [INT](lexicons/interaction-ux.md#fam-int) · [FORM](lexicons/interaction-ux.md#fam-form) · [VIZ](lexicons/interaction-ux.md#fam-viz) · [A11Y](lexicons/accessibility.md#fam-a11y) · [UI](lexicons/engineering.md#fam-ui) · [TYPE](lexicons/design-aesthetics.md#fam-type) · [LAY](lexicons/design-aesthetics.md#fam-lay) · [COL](lexicons/design-aesthetics.md#fam-col) |
-| embedding or face recognition change | [EMB](lexicons/ml-systems.md#fam-emb) · [CAL](lexicons/ml-systems.md#fam-cal) · [FAIR](lexicons/ml-systems.md#fam-fair) · [PROV](lexicons/ml-systems.md#fam-prov) · [TRACK](lexicons/ml-systems.md#fam-track) · [GRPH](lexicons/graph-theory.md#fam-grph) · [COST](lexicons/ml-systems.md#fam-cost) · [SEC](lexicons/security.md#fam-sec) · [IDX](lexicons/ml-systems.md#fam-idx) |
-| video timeline segmentation change | [VSEG](lexicons/ml-systems.md#fam-vseg) · [TRACK](lexicons/ml-systems.md#fam-track) · [EVAL](lexicons/ml-systems.md#fam-eval) · [COST](lexicons/ml-systems.md#fam-cost) · [PERF](lexicons/engineering.md#fam-perf) |
-| model weights or training change | [MLDATA](lexicons/ml-systems.md#fam-mldata) · [EVAL](lexicons/ml-systems.md#fam-eval) · [CAL](lexicons/ml-systems.md#fam-cal) · [FAIR](lexicons/ml-systems.md#fam-fair) · [PROV](lexicons/ml-systems.md#fam-prov) · [SERVE](lexicons/ml-systems.md#fam-serve) · [DRIFT](lexicons/ml-systems.md#fam-drift) · [SEC](lexicons/security.md#fam-sec) |
-| prompt or generation contract change | [FM](lexicons/ml-systems.md#fam-fm) · [EVAL](lexicons/ml-systems.md#fam-eval) · [PROV](lexicons/ml-systems.md#fam-prov) · [SEC](lexicons/security.md#fam-sec) |
-| rag corpus or index change | [RAG](lexicons/ml-systems.md#fam-rag) · [EMB](lexicons/ml-systems.md#fam-emb) · [DRIFT](lexicons/ml-systems.md#fam-drift) · [PROV](lexicons/ml-systems.md#fam-prov) · [SEC](lexicons/security.md#fam-sec) · [COST](lexicons/ml-systems.md#fam-cost) · [OBS](lexicons/engineering.md#fam-obs) · [IDX](lexicons/ml-systems.md#fam-idx) · [GRPH](lexicons/graph-theory.md#fam-grph) |
-| rag retrieval or reranking change | [RAG](lexicons/ml-systems.md#fam-rag) · [EVAL](lexicons/ml-systems.md#fam-eval) · [EMB](lexicons/ml-systems.md#fam-emb) · [COST](lexicons/ml-systems.md#fam-cost) · [OBS](lexicons/engineering.md#fam-obs) · [IDX](lexicons/ml-systems.md#fam-idx) · [GRPH](lexicons/graph-theory.md#fam-grph) |
-| agent loop change | [FM](lexicons/ml-systems.md#fam-fm) · [RES](lexicons/engineering.md#fam-res) · [COST](lexicons/ml-systems.md#fam-cost) · [OBS](lexicons/engineering.md#fam-obs) · [PROV](lexicons/ml-systems.md#fam-prov) · [SEC](lexicons/security.md#fam-sec) · [GRPH](lexicons/graph-theory.md#fam-grph) |
-| agent tool side effect change | [FM](lexicons/ml-systems.md#fam-fm) · [SEC](lexicons/security.md#fam-sec) · [DATA](lexicons/engineering.md#fam-data) · [API](lexicons/engineering.md#fam-api) · [SERVE](lexicons/ml-systems.md#fam-serve) · [HAI](lexicons/interaction-ux.md#fam-hai) · [PROV](lexicons/ml-systems.md#fam-prov) |
-| ai review or curation ui | [HAI](lexicons/interaction-ux.md#fam-hai) · [HITL](lexicons/ml-systems.md#fam-hitl) · [CAL](lexicons/ml-systems.md#fam-cal) · [PROV](lexicons/ml-systems.md#fam-prov) · [VIZ](lexicons/interaction-ux.md#fam-viz) · [PERC](lexicons/interaction-ux.md#fam-perc) · [A11Y](lexicons/accessibility.md#fam-a11y) |
-| agent session or skill change | [AGT](lexicons/engineering.md#fam-agt) · [FM](lexicons/ml-systems.md#fam-fm) · [PROV](lexicons/ml-systems.md#fam-prov) · [SEC](lexicons/security.md#fam-sec) |
-| failing test or incident investigation | [DBG](lexicons/engineering.md#fam-dbg) · [DIAG](lexicons/engineering.md#fam-diag) · [OBS](lexicons/engineering.md#fam-obs) · [TEST](lexicons/engineering.md#fam-test) · [RES](lexicons/engineering.md#fam-res) · [NDM](lexicons/epistemics.md#fam-ndm) · [BIAS](lexicons/epistemics.md#fam-bias) |
-| release or deploy change | [RLSE](lexicons/engineering.md#fam-rlse) · [OPS](lexicons/planning.md#fam-ops) · [OBS](lexicons/engineering.md#fam-obs) · [TEST](lexicons/engineering.md#fam-test) · [NDM](lexicons/epistemics.md#fam-ndm) · [BIAS](lexicons/epistemics.md#fam-bias) |
-| public naming or api surface | [NAME](lexicons/engineering.md#fam-name) · [API](lexicons/engineering.md#fam-api) · [DOM](lexicons/engineering.md#fam-dom) · [BRND](lexicons/design-aesthetics.md#fam-brnd) |
-| algorithm or data structure choice | [ALG](lexicons/engineering.md#fam-alg) · [PERF](lexicons/engineering.md#fam-perf) · [GRPH](lexicons/graph-theory.md#fam-grph) · [DATA](lexicons/engineering.md#fam-data) |
-| prose or documentation change | [WRIT](lexicons/writing.md#fam-writ) · [CLM](lexicons/business-marketing.md#fam-clm) |
-| image description or alt text change | [ATTRIB](lexicons/depiction.md#fam-attrib) · [BOUND](lexicons/depiction.md#fam-bound) · [A11Y](lexicons/accessibility.md#fam-a11y) · [WRIT](lexicons/writing.md#fam-writ) · [CLM](lexicons/business-marketing.md#fam-clm) · [PROV](lexicons/ml-systems.md#fam-prov) |
-| archival description or catalogue change | [ATTRIB](lexicons/depiction.md#fam-attrib) · [WRIT](lexicons/writing.md#fam-writ) · [CLM](lexicons/business-marketing.md#fam-clm) · [PROV](lexicons/ml-systems.md#fam-prov) · [FM](lexicons/ml-systems.md#fam-fm) |
-| strategy or product bet | [STRAT](lexicons/business-marketing.md#fam-strat) · [PROD](lexicons/business-marketing.md#fam-prod) · [AIPX](lexicons/business-marketing.md#fam-aipx) · [BOOT](lexicons/business-marketing.md#fam-boot) · [NEG](lexicons/business-marketing.md#fam-neg) · [FORE](lexicons/epistemics.md#fam-fore) · [NDM](lexicons/epistemics.md#fam-ndm) · [BIAS](lexicons/epistemics.md#fam-bias) · [RSCH](lexicons/epistemics.md#fam-rsch) · [HAI](lexicons/interaction-ux.md#fam-hai) |
-| task decomposition or wave plan | PLAN · EST · [GRPH](lexicons/graph-theory.md#fam-grph) · [TEAM](lexicons/planning.md#fam-team) · [OPS](lexicons/planning.md#fam-ops) · [PERF](lexicons/engineering.md#fam-perf) · [FORE](lexicons/epistemics.md#fam-fore) |
-| estimate or forecast in a plan | PLAN · EST · [FORE](lexicons/epistemics.md#fam-fore) · [STRAT](lexicons/business-marketing.md#fam-strat) · [EVAL](lexicons/ml-systems.md#fam-eval) · [CAL](lexicons/ml-systems.md#fam-cal) · [NDM](lexicons/epistemics.md#fam-ndm) · [BIAS](lexicons/epistemics.md#fam-bias) · [MEAS](lexicons/epistemics.md#fam-meas) |
-| choosing a problem or research direction | [RSCH](lexicons/epistemics.md#fam-rsch) · [STRAT](lexicons/business-marketing.md#fam-strat) · [FORE](lexicons/epistemics.md#fam-fore) · [NDM](lexicons/epistemics.md#fam-ndm) · [BIAS](lexicons/epistemics.md#fam-bias) |
-| data analysis or experiment | [EXP](lexicons/epistemics.md#fam-exp) · [MEAS](lexicons/epistemics.md#fam-meas) · [EVAL](lexicons/ml-systems.md#fam-eval) · [FORE](lexicons/epistemics.md#fam-fore) · [BIAS](lexicons/epistemics.md#fam-bias) · [MLDATA](lexicons/ml-systems.md#fam-mldata) · [AUDIT](lexicons/ml-systems.md#fam-audit) |
-| corpus audit or population rate claim | [AUDIT](lexicons/ml-systems.md#fam-audit) · [EVAL](lexicons/ml-systems.md#fam-eval) · [CAL](lexicons/ml-systems.md#fam-cal) · [MLDATA](lexicons/ml-systems.md#fam-mldata) · [FAIR](lexicons/ml-systems.md#fam-fair) · [MEAS](lexicons/epistemics.md#fam-meas) |
-| pricing positioning or launch | [GTM](lexicons/business-marketing.md#fam-gtm) · [CLM](lexicons/business-marketing.md#fam-clm) · [PROD](lexicons/business-marketing.md#fam-prod) · [BRND](lexicons/design-aesthetics.md#fam-brnd) |
-| brand or visual identity change | [IDNT](lexicons/design-aesthetics.md#fam-idnt) · [BRND](lexicons/design-aesthetics.md#fam-brnd) · [TYPE](lexicons/design-aesthetics.md#fam-type) · [COL](lexicons/design-aesthetics.md#fam-col) · [LAY](lexicons/design-aesthetics.md#fam-lay) |
-| php or wordpress change | [PHP](lexicons/security.md#fam-php) · [WP](lexicons/security.md#fam-wp) · [SEC](lexicons/security.md#fam-sec) · [WEB](lexicons/security.md#fam-web) |
-| usability evaluation or metric | [UXR](lexicons/interaction-ux.md#fam-uxr) · [HAI](lexicons/interaction-ux.md#fam-hai) · [VIZ](lexicons/interaction-ux.md#fam-viz) · [PERC](lexicons/interaction-ux.md#fam-perc) |
-| generated rule index or registry change | [REF](lexicons/engineering.md#fam-ref) · [DATA](lexicons/engineering.md#fam-data) · [STOR](lexicons/engineering.md#fam-stor) · [PROV](lexicons/ml-systems.md#fam-prov) · [FM](lexicons/ml-systems.md#fam-fm) · [PERF](lexicons/engineering.md#fam-perf) · [TEST](lexicons/engineering.md#fam-test) |
-| canon rule or card change | [WRIT](lexicons/writing.md#fam-writ) · [CLM](lexicons/business-marketing.md#fam-clm) · [PROV](lexicons/ml-systems.md#fam-prov) · [ATTRIB](lexicons/depiction.md#fam-attrib) · [DOM](lexicons/engineering.md#fam-dom) · [API](lexicons/engineering.md#fam-api) · [FM](lexicons/ml-systems.md#fam-fm) |
+| `database_schema_or_migration` | MODEL · DATA · STOR · PG |
+| `index_or_query_change` | STOR · DATA · PERF |
+| `batch_or_stream_worker` | FLOW · RES · OBS · COST |
+| `architecture_proposal_or_adr` | ARCH · DOM · TEAM · PERF · FORE · NDM · BIAS |
+| `codeowners_or_service_catalog_or_org_change` | TEAM · ARCH · DOM |
+| `concurrency_or_async_code` | CON · DATA · RES |
+| `security_sensitive_change` | SEC · WEB · SECD · PG |
+| `ui_or_frontend_change` | PERC · COG · NAV · INT · FORM · VIZ · A11Y · UI · TYPE · LAY · COL |
+| `embedding_or_face_recognition_change` | EMB · CAL · FAIR · PROV · TRACK · GRPH · COST · SEC · IDX |
+| `video_timeline_segmentation_change` | VSEG · TRACK · EVAL · COST · PERF |
+| `model_weights_or_training_change` | MLDATA · EVAL · CAL · FAIR · PROV · SERVE · DRIFT · SEC |
+| `prompt_or_generation_contract_change` | FM · EVAL · PROV · SEC |
+| `rag_corpus_or_index_change` | RAG · EMB · DRIFT · PROV · SEC · COST · OBS · IDX · GRPH |
+| `rag_retrieval_or_reranking_change` | RAG · EVAL · EMB · COST · OBS · IDX · GRPH |
+| `agent_loop_change` | FM · RES · COST · OBS · PROV · SEC · GRPH |
+| `agent_tool_side_effect_change` | FM · SEC · DATA · API · SERVE · HAI · PROV |
+| `ai_review_or_curation_ui` | HAI · HITL · CAL · PROV · VIZ · PERC · A11Y |
+| `agent_session_or_skill_change` | AGT · FM · PROV · SEC |
+| `failing_test_or_incident_investigation` | DBG · DIAG · OBS · TEST · RES · NDM · BIAS |
+| `release_or_deploy_change` | RLSE · OPS · OBS · TEST · NDM · BIAS |
+| `public_naming_or_api_surface` | NAME · API · DOM · BRND |
+| `algorithm_or_data_structure_choice` | ALG · PERF · GRPH · DATA |
+| `prose_or_documentation_change` | WRIT · CLM |
+| `image_description_or_alt_text_change` | ATTRIB · BOUND · A11Y · WRIT · CLM · PROV |
+| `archival_description_or_catalogue_change` | ATTRIB · WRIT · CLM · PROV · FM |
+| `strategy_or_product_bet` | STRAT · PROD · AIPX · BOOT · NEG · FORE · NDM · BIAS · RSCH · HAI |
+| `task_decomposition_or_wave_plan` | GRPH · TEAM · OPS · PERF · FORE |
+| `estimate_or_forecast_in_a_plan` | FORE · STRAT · EVAL · CAL · NDM · BIAS · MEAS |
+| `choosing_a_problem_or_research_direction` | RSCH · STRAT · FORE · NDM · BIAS |
+| `data_analysis_or_experiment` | EXP · MEAS · EVAL · FORE · BIAS · MLDATA · AUDIT |
+| `corpus_audit_or_population_rate_claim` | AUDIT · EVAL · CAL · MLDATA · FAIR · MEAS |
+| `pricing_positioning_or_launch` | GTM · CLM · PROD · BRND |
+| `brand_or_visual_identity_change` | IDNT · BRND · TYPE · COL · LAY |
+| `php_or_wordpress_change` | PHP · WP · SEC · WEB |
+| `usability_evaluation_or_metric` | UXR · HAI · VIZ · PERC |
+| `generated_rule_index_or_registry_change` | REF · DATA · STOR · PROV · FM · PERF · TEST |
+| `canon_rule_or_card_change` | WRIT · CLM · PROV · ATTRIB · DOM · API · FM |
 
 <!-- END GENERATED ROUTES -->
 
@@ -279,7 +225,7 @@ lexicon's code.
 Use this tag with [Pin and verify][install-pin] in `INSTALL.md`.
 
 ```sh
-tag=v0.30.0
+tag=v0.31.0
 ```
 
 ## Read without a local copy

@@ -1,6 +1,6 @@
 {
   "schema": "heuristics-canon/release@5",
-  "version": "0.30.0",
+  "version": "0.31.0",
   "date": "2026-12-05",
   "rules": 1969,
   "principles": 20,
@@ -4020,31 +4020,37 @@
   ],
   "docs": {
     "PRINCIPLES.md": {
-      "sha256": "978a0e2aefeed7190f19855d7a6d4d4825056a18e3680965285c6bd9ac0bb15a"
+      "sha256": "a35011adc7f97dd970581072f0d051710178d4f00b9df50c6b5e1a51545aa7cf"
     },
     "NOTICE.md": {
-      "sha256": "b95f8ac4374bfe9a0cb7eac9f6e3f708e9a5d328d12ad86a1ce34fd681ca6281"
+      "sha256": "9fde6847843a04ad7aa677a1b046466e44c3e5fa70caceb1a97e208eda827125"
     },
     "README.md": {
-      "sha256": "690ba1ff5cf3044e14122647d1da03d9a588b488656bd9b30cc5c1b42c40ab9a"
+      "sha256": "5741f5a01763203b6002e6f1b466c27d0b9450882dccf908e4081f8a366777f5"
     },
     "AGENTS.md": {
-      "sha256": "613a0c14179f5e9d9fb02a2b30e8c5b14f00c1b9d12ff21adde78129878a16c5"
+      "sha256": "8a7ddba992ce101480917807dd838d755c4ab724d22ef7c4a76c09246c27ba0b"
     },
     "GATE.md": {
-      "sha256": "5dd647eec59c533c2c1de5335eb5c9ea822a310b7e654d3f859a1fc3a84d28a0"
+      "sha256": "2facd1835aaa7bccc92411235bf2a9432c83d6234f2b70316bd7eb66273b72fc"
     },
     "INSTALL.md": {
-      "sha256": "cfe96f154e6c818ddb397c2bc7b9308ef64717ba5f5b29ab163e5e32a895f1f9"
+      "sha256": "d930186ec85b75a30f625bbbb7ae6c01a96b2d3949b38a500048a09ca9edd94f"
     },
     "CLAUDE.md": {
-      "sha256": "68e0fd4ac4fd22c4fa32f02e143fcc80f2958db3edc4858fc7dfa48c46739dcb"
+      "sha256": "bcc8fafc2c0ec63f58b92e045d846592c94dfa727ddb8b6b87bf304e72c494e8"
     },
     "SOURCES.md": {
       "sha256": "150bfbe642406e738160ee403a88e439f025e548945acaea2e13017a01908102"
     },
     "meta/trigger-index.jsonl": {
       "sha256": "733277ffe6fb8e6aa58d570727e810c768d668a948d6c9b769722a031c232889"
+    },
+    "meta/routes.json": {
+      "sha256": "d31fba6385aa5e379bbc3194c5b7c6d5abe5d8b4b73223abae3a1a738aefb423"
+    },
+    "meta/principles.json": {
+      "sha256": "a62cf31ffb484b71eb1985ba425d67eedbcfcbf76a7a9be8871e972e3d8f055f"
     },
     "meta/routes/agent_loop_change.jsonl": {
       "sha256": "9c65ea63aa8c9d1aa3d9d2301b22274d6a202bf251211c80110c85a1460d8523"
@@ -4163,7 +4169,7 @@
       "sha256": "a0f17bd3aa5d93be17aca5f61fd6e9a9ec0d1a591caf6980fb26be3c66c93f98"
     },
     "reasoning/MAP.md": {
-      "sha256": "236e5e8c0a0740e9a38c2d108ca13a09889d2d995b50f38963d3b2325f309cb7"
+      "sha256": "7725138898b9f7e0687bcc4d5c822b32d78da1dcd570c61d922025ba5e8ac2c1"
     },
     "reasoning/README.md": {
       "sha256": "a79b534acc89436e66f6a6cf7eb4e6d38badd034579a83459e4c00695bf84bed"

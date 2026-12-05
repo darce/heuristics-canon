@@ -1,6 +1,7 @@
 # Reasoning card map
 
 > Generated from the reasoning tree on each release — do not edit by hand. **32 cards**, 19 principles referenced, 74 shared-rule pairs, 37/37 routes reach at least one card.
+> Human visual topology (~86 KB) — agents should read card slugs from `meta/routes/<route>.jsonl` instead of opening this file.
 
 ## What this is
 

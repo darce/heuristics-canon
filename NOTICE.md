@@ -14,7 +14,7 @@ The original material listed below is offered under **CC BY 4.0**.
 | Convergence principles | `PRINCIPLES.md` |
 | Reasoning-card prose | `reasoning/**` |
 | Entrypoint prose | `README.md`, `AGENTS.md`, `GATE.md`, `INSTALL.md`, `CLAUDE.md`, this notice |
-| Trigger index | `meta/trigger-index.jsonl`, `meta/routes/*.jsonl` |
+| Trigger index | `meta/trigger-index.jsonl`, `meta/routes.json`, `meta/principles.json`, `meta/routes/*.jsonl` |
 | Bibliography registry | `SOURCES.md` |
 
 A rule states a condition and the action it calls for. What it takes from a
@@ -52,7 +52,8 @@ publishes the rule corpus only and ships none.
 Published releases include `meta/release-manifest.json` with SHA-256 digests
 for lexicons, reasoning files, `AGENTS.md`, `CLAUDE.md`, `GATE.md`, `INSTALL.md`,
 `NOTICE.md`, `PRINCIPLES.md`, `README.md`, `SOURCES.md`, `meta/trigger-index.jsonl`,
-and `meta/routes/*.jsonl`. The manifest also lists the published rule IDs.
+`meta/routes.json`, `meta/principles.json`, and `meta/routes/*.jsonl`. The
+manifest also lists the published rule IDs.
 Pin a release tag and verify digests when integrity matters. See
 [INSTALL.md](INSTALL.md#pin-and-verify).
 
